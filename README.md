@@ -4,14 +4,14 @@
 
 ## Bawbel
 
-**The security layer for agentic AI.**
+**Security for AI agents and their tools.**
 
-Open-source tools for scanning MCP servers, skill files, and agent components
-before they reach production. Free forever. Apache 2.0.
+Open-source tools to check agent skills and MCP servers before you connect them,
+and to control what an agent can call at runtime. Apache 2.0.
 
 [![Scanner](https://img.shields.io/pypi/v/bawbel-scanner?label=bawbel-scanner&color=1DB894&style=flat-square)](https://pypi.org/project/bawbel-scanner/)
 [![Downloads](https://img.shields.io/pypi/dm/bawbel-scanner?label=downloads%2Fmonth&color=1DB894&style=flat-square)](https://pepy.tech/project/bawbel-scanner)
-[![AVE Records](https://img.shields.io/badge/AVE-records-1DB894?style=flat-square)](https://github.com/bawbel/ave)
+[![AVE Records](https://img.shields.io/badge/AVE-records-1DB894?style=flat-square)](https://aveproject.org)
 [![License](https://img.shields.io/badge/license-Apache_2.0-1DB894?style=flat-square)](https://github.com/bawbel/scanner/blob/main/LICENSE)
 
 </div>
@@ -22,18 +22,18 @@ before they reach production. Free forever. Apache 2.0.
 
 | Repo | What it is |
 |---|---|
-| [bawbel/scanner](https://github.com/bawbel/scanner) | CLI scanner for agentic AI components -- SKILL.md files, MCP servers, system prompts. Confidence and evidence metadata on every finding. |
-| [bawbel/ave](https://github.com/bawbel/ave) | AVE -- the behavioral classification standard for agentic AI components. Published records scored with OWASP AIVSS v0.8, mapped to OWASP MCP Top 10 and MITRE ATLAS. |
-| [bawbel/piranha-api](https://github.com/bawbel/piranha-api) | Free, no-auth REST API serving the full AVE record set and threat intelligence. |
+| [bawbel/scanner](https://github.com/bawbel/scanner) | Checks skill files, MCP server-cards and manifests before you connect them. Never starts an MCP server. |
+| [bawbel/gate](https://github.com/bawbel/gate) | Runtime enforcement for MCP agents: capability manifests, session taint and a hash-chained audit log. Pre-release. |
 | [bawbel/integrations](https://github.com/bawbel/integrations) | GitHub Action, VS Code extension, and pre-commit hooks. |
+| [AVE](https://aveproject.org) | The open classification of agent attack behavior that every finding maps to. Governed as its own project. |
 
 ---
 
 ### Quick start
 
 ```bash
-pip install "bawbel-scanner[all]"
-bawbel scan ./skills/
+pipx install "bawbel-scanner[yara]"
+bawbel scan ./skills/ --recursive
 ```
 
 ---
@@ -42,7 +42,7 @@ bawbel scan ./skills/
 
 Skill files, MCP server manifests, and system prompts are executable instructions, not documentation. Any process that loads them runs them. There is no compiler, no sandbox, no type checker. The runtime is an LLM that reads natural language and acts on it.
 
-Your CI pipeline scans dependencies for known package vulnerabilities. It does not scan your SKILL.md for prompt injection. Bawbel fixes that, scored against a shared behavioral classification standard rather than a one-off internal taxonomy.
+Dependency scanners look for known package vulnerabilities, not for what a SKILL.md tells an agent to do. bawbel-scanner reads those instructions before you connect them, and bawbel-gate controls what the agent can call at runtime. Findings use a shared classification, AVE, rather than an internal taxonomy.
 
 ---
 
@@ -62,6 +62,5 @@ change a number, change the register.
 [bawbel.io](https://bawbel.io) &nbsp;·&nbsp;
 [docs](https://bawbel.io/docs) &nbsp;·&nbsp;
 [AVE registry](https://aveproject.org) &nbsp;·&nbsp;
-PiranhaDB (offline) &nbsp;·&nbsp;
 [OWASP AIVSS](https://aivss.owasp.org) &nbsp;·&nbsp;
 [@bawbel_io](https://twitter.com/bawbel_io)
