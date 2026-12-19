@@ -9,7 +9,6 @@
 <link rel="icon" href="/assets/bawbel-logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
 <meta name="color-scheme" content="light dark">
-<script>try{var t=localStorage.getItem("bawbel-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark"}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,7 +22,6 @@
       <a href="https://aveproject.org">AVE</a>
       <a class="gh" href="https://github.com/bawbel/scanner">GitHub</a>
     </nav>
-    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
   </div>
 </header>
 
@@ -262,8 +260,6 @@ bawbel check-pins ./skills/ --fail-on-drift   <span class="dim"># exit 2 on drif
   </div>
 </footer>
 <script>
-document.getElementById('themeBtn').addEventListener('click',function(){var r=document.documentElement;var d=r.dataset.theme!=="dark";r.dataset.theme=d?"dark":"light";this.setAttribute("aria-label",d?"Switch to light theme":"Switch to dark theme");try{localStorage.setItem("bawbel-theme",r.dataset.theme)}catch(e){}});
-(function(){var b=document.getElementById('themeBtn');if(document.documentElement.dataset.theme==="dark")b.setAttribute("aria-label","Switch to light theme")})();
 document.getElementById('menuBtn').addEventListener('click',function(){var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)});
 </script>
 </body>
