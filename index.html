@@ -22,6 +22,7 @@
       <a href="#scanner">Scanner</a>
       <a href="#gate">Gate</a>
       <a href="#evidence">For security teams</a>
+      <a href="#frameworks">Frameworks</a>
       <a href="/docs/">Docs</a>
       <a href="https://aveproject.org">AVE</a>
       <a class="gh" href="https://github.com/bawbel">GitHub</a>
@@ -41,6 +42,7 @@
       <a class="btn btn-primary" href="/docs/">Scanner docs</a>
       <a class="btn btn-ghost" href="/docs/gate/">Gate docs</a>
     </div>
+    <p class="small muted">Mapped to OWASP MCP Top 10, OWASP Top 10 for Agentic Applications, MITRE ATLAS and NIST AI RMF. <a href="#frameworks">See the coverage</a></p>
     <div class="status">
       <span class="pill"><b>bawbel-scanner 1.4.0</b> stable</span>
       <span class="pill pre"><b>bawbel-gate 0.2.0rc1</b> pre-release</span>
@@ -170,7 +172,7 @@ Engines:         2 of 6 ran. Not run: semgrep (not_installed),
       </div>
       <div class="card">
         <h3>A shared language</h3>
-        <p class="muted">Findings carry AVE identifiers and OWASP AIVSS v0.8 scores, and AVE records map to OWASP MCP Top 10, MITRE ATLAS and NIST AI RMF. Results from different tools can be compared without a translation table.</p>
+        <p class="muted">Findings carry AVE identifiers and OWASP AIVSS v0.8 scores, and AVE records map to OWASP MCP Top 10, MITRE ATLAS and NIST AI RMF. Your team files a finding under the category it already uses: <a href="#frameworks">see the mappings</a>.</p>
       </div>
       <div class="card">
         <h3>What leaves the machine</h3>
@@ -189,6 +191,49 @@ Engines:         2 of 6 ran. Not run: semgrep (not_installed),
         <p class="muted">No account, no sign-up, no hosted service in the path. Both tools run where you run them, on files and traffic you choose.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="frameworks">
+  <div class="wrap">
+    <p class="eyebrow">Frameworks and compliance</p>
+    <h2>Maps to the frameworks you already report against</h2>
+    <p class="lede">Every finding names an AVE record, and AVE records carry mappings to OWASP, MITRE and NIST. Your team can put a finding in the risk register, or in a report, under the category it already uses.</p>
+    <div class="table-wrap" style="margin-top:2rem"><table>
+      <thead><tr><th>Framework</th><th>What you can cite</th><th>Active AVE records mapped</th><th>Where you find it</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://owasp.org/www-project-mcp-top-10/">OWASP MCP Top 10</a> <span class="muted small">(2025, beta)</span></td><td>MCP01 to MCP10</td><td>82 of 82</td><td>In the scanner finding (<code>owasp_mcp</code>) and the AVE record</td></tr>
+        <tr><td><a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/">OWASP Top 10 for Agentic Applications 2026</a></td><td>ASI01 to ASI10</td><td>71 of 82</td><td>In the scanner finding (<code>owasp</code>) where the rule has one, and the AVE record</td></tr>
+        <tr><td><a href="https://atlas.mitre.org/">MITRE ATLAS</a></td><td>Technique IDs</td><td>54 of 82</td><td>In the AVE record the finding links to (<code>ave_url</code>)</td></tr>
+        <tr><td><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI RMF</a></td><td>Subcategories</td><td>55 of 82</td><td>In the AVE record the finding links to</td></tr>
+        <tr><td><a href="https://aivss.owasp.org">OWASP AIVSS v0.8</a></td><td>Severity score, 0 to 10</td><td>82 of 82</td><td>In the scanner finding (<code>aivss_score</code>) and the AVE record</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="grid g2" style="margin-top:2rem">
+      <div class="card">
+        <span class="tag">One finding, five references</span>
+        <h3>A skill file that fetches its instructions from a URL</h3>
+        <ul class="clean">
+          <li>AVE: <code>AVE-2026-00001</code></li>
+          <li>OWASP MCP Top 10: <code>MCP04</code>, <code>MCP06</code></li>
+          <li>OWASP Agentic Top 10: <code>ASI01</code>, <code>ASI04</code></li>
+          <li>MITRE ATLAS: <code>AML.T0011</code>, <code>AML.T0081</code></li>
+          <li>NIST AI RMF: <code>MAP-1.5</code>, <code>MEASURE-2.5</code>, <code>MANAGE-1.3</code></li>
+        </ul>
+        <p class="small muted">From the <a href="https://api.aveproject.org/records/AVE-2026-00001">AVE record</a>.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Before you cite it</span>
+        <h3>What a mapping does and does not say</h3>
+        <ul class="clean limits">
+          <li>It names the category a finding belongs to. It is not an attestation that a system meets the framework.</li>
+          <li>A scan with no findings is not evidence of compliance.</li>
+          <li>The AVE record is the reference. The scanner ships its own score and OWASP tags with each rule, and they can differ from the current record. Cite the record.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:1.25rem">Counts from the AVE repository, revision of 2026-12-13. The AVE project also publishes a <a href="https://github.com/aveproject/ave/tree/main/crosswalks">crosswalk</a> to the OWASP Agentic Skills Top 10 (AST10), and pilot crosswalks to CSA MAESTRO and the OWASP AI Exchange that cover a small set of records.</p>
   </div>
 </section>
 

@@ -120,6 +120,8 @@ section.first{border-top:0}
 
 /* grids and cards */
 .grid{display:grid;gap:1.25rem}
+/* let code blocks and tables scroll inside their column instead of widening the page */
+.split>*,.grid>*{min-width:0}
 .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
 @media (max-width:900px){.g3{grid-template-columns:1fr 1fr}}
 @media (max-width:680px){.g2,.g3{grid-template-columns:1fr}}
@@ -166,7 +168,7 @@ ol.steps h3{margin-bottom:.3rem}
 .docs article h2{margin-top:2.8rem;padding-top:1.2rem;border-top:1px solid var(--line);scroll-margin-top:84px}
 .docs article h2:first-of-type{margin-top:0;border-top:0;padding-top:0}
 .docs article h3{margin-top:1.8rem;scroll-margin-top:84px}
-@media (max-width:900px){.docs{grid-template-columns:1fr}.toc{position:static;max-height:none;border:1px solid var(--line);border-radius:var(--radius);padding:1rem;background:var(--surface)}}
+@media (max-width:900px){.docs{grid-template-columns:minmax(0,1fr)}.toc{position:static;max-height:none;border:1px solid var(--line);border-radius:var(--radius);padding:1rem;background:var(--surface)}}
 
 /* footer */
 .site-foot{border-top:1px solid var(--line);padding:2.5rem 0 3rem;font-size:.88rem;color:var(--ink-2)}
