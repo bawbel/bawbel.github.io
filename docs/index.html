@@ -16,12 +16,12 @@
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="/"><img src="/assets/bawbel-logo.svg" alt="" width="30" height="30">Bawbel</a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"/></svg>Menu</button>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="/docs/" aria-current="page">Scanner docs</a>
       <a href="/docs/gate/">Gate docs</a>
       <a href="https://aveproject.org">AVE</a>
-      <a class="gh" href="https://github.com/bawbel/scanner">GitHub</a>
+      <a class="gh" href="https://github.com/bawbel/scanner"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#code"/></svg>GitHub</a>
     </nav>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
   </div>
@@ -29,12 +29,12 @@
 
 <main id="main" class="wrap docs">
 <aside class="toc" aria-label="On this page">
-  <p>Start</p>
+  <p><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#start"/></svg>Start</p>
   <a href="#install">Install</a>
   <a href="#first-scan">First scan</a>
   <a href="#result">Reading a result</a>
   <a href="#exit-codes">Exit codes</a>
-  <p>Use</p>
+  <p><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#tools"/></svg>Use</p>
   <a href="#commands">Commands</a>
   <a href="#scan-options">Scan options</a>
   <a href="#suppression">Suppression</a>
@@ -42,7 +42,7 @@
   <a href="#ci">CI and pre-commit</a>
   <a href="#config">Configuration</a>
   <a href="#frameworks">Framework mappings</a>
-  <p>Trust</p>
+  <p><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#trust"/></svg>Trust</p>
   <a href="#coverage">What a scan covers</a>
   <a href="#egress">What leaves the machine</a>
   <a href="#limits">Limits</a>
@@ -96,7 +96,7 @@ Engines:      2 of 6 ran. Not run: semgrep (not_installed), llm
 <tr><td><code>BLOCK</code></td><td>A finding at or above the <code>--fail-on-severity</code> threshold, or any CRITICAL toxic flow</td></tr>
 <tr><td><code>null</code></td><td>The scan of that file failed, or the command does not compute one (only <code>bawbel scan</code> does)</td></tr>
 </tbody></table></div>
-<div class="note"><p><code>ALLOW</code> means no rule matched in the engines that ran. It is not a review of the component, and it says nothing about engines that did not run. To require an engine, name it: <code>--require-engines yara,semgrep</code>.</p></div>
+<div class="note"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#info"/></svg><p><code>ALLOW</code> means no rule matched in the engines that ran. It is not a review of the component, and it says nothing about engines that did not run. To require an engine, name it: <code>--require-engines yara,semgrep</code>.</p></div>
 
 <h2 id="exit-codes">Exit codes</h2>
 <div class="table-wrap"><table>
