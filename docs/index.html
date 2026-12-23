@@ -29,6 +29,8 @@
 
 <main id="main" class="wrap docs">
 <aside class="toc" aria-label="On this page">
+<details open id="toc"><summary><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"/></svg>On this page</summary>
+<div class="toc-in">
   <p><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#start"/></svg>Start</p>
   <a href="#install">Install</a>
   <a href="#first-scan">First scan</a>
@@ -47,6 +49,8 @@
   <a href="#egress">What leaves the machine</a>
   <a href="#limits">Limits</a>
   <a href="#more">More</a>
+</div>
+</details>
 </aside>
 
 <article>
@@ -56,10 +60,20 @@
 
 <h2 id="install">Install</h2>
 <p>Python 3.10 or later. The scanner is a command line tool, so install it in an environment of its own with pipx or uv:</p>
-<pre>pipx install "bawbel-scanner[yara]"
-uv tool install "bawbel-scanner[yara]"     <span class="dim"># an alternative to pipx</span>
-pip install "bawbel-scanner[yara]"         <span class="dim"># inside a virtualenv</span>
-bawbel version                             <span class="dim"># shows which engines are active</span></pre>
+<div class="code" data-copy-lines>
+<div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#term"/></svg>Terminal: pick one</div>
+<ul class="cmds">
+<li><code>pipx install "bawbel-scanner[yara]"</code><span class="note-c">With pipx</span></li>
+<li><code>uv tool install "bawbel-scanner[yara]"</code><span class="note-c">Or with uv</span></li>
+<li><code>pip install "bawbel-scanner[yara]"</code><span class="note-c">Or with pip, inside a virtualenv</span></li>
+</ul>
+</div>
+<div class="code" data-copy-lines>
+<div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#term"/></svg>Terminal: check it</div>
+<ul class="cmds">
+<li><code>bawbel version</code><span class="note-c">Shows which engines are active</span></li>
+</ul>
+</div>
 <p>Plain <code>pip install</code> outside a virtualenv stops with <code>externally-managed-environment</code> on recent Ubuntu and Homebrew Python. If <code>yara-python</code> does not build on macOS, run <code>brew install yara</code> and install again.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Extra</th><th>Adds</th><th>Note</th></tr></thead>
@@ -74,20 +88,28 @@ bawbel version                             <span class="dim"># shows which engin
 <p>To check where a release came from, see <a href="https://github.com/bawbel/scanner/blob/main/docs/VERIFYING-RELEASES.md">Verifying releases</a>.</p>
 
 <h2 id="first-scan">First scan</h2>
-<pre>bawbel scan ./skills/ --recursive              <span class="dim"># a directory</span>
-bawbel scan ./SKILL.md                         <span class="dim"># one file</span>
-bawbel report ./SKILL.md                       <span class="dim"># findings with remediation guidance</span>
-bawbel ssc https://mcp.example.com             <span class="dim"># an MCP server-card, without starting the server</span></pre>
+<div class="code" data-copy-lines>
+<div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#term"/></svg>Terminal</div>
+<ul class="cmds">
+<li><code>bawbel scan ./skills/ --recursive</code><span class="note-c">A directory</span></li>
+<li><code>bawbel scan ./SKILL.md</code><span class="note-c">One file</span></li>
+<li><code>bawbel report ./SKILL.md</code><span class="note-c">Findings with remediation guidance</span></li>
+<li><code>bawbel ssc https://mcp.example.com</code><span class="note-c">An MCP server-card, without starting the server</span></li>
+</ul>
+</div>
 <p><code>bawbel ssc</code> tries <code>&lt;URL&gt;/.well-known/mcp.json</code> first, then <code>&lt;URL&gt;/.well-known/mcp-server-card/server.json</code>, because servers use both draft paths. It scans the tool descriptions, parameter descriptions and config schemas it finds.</p>
 
 <h2 id="result">Reading a result</h2>
 <p>Each finding shows its severity, AVE identifier, title, the line that matched, the engine, OWASP mappings and the AIVSS score. Below the findings, the summary gives the risk score, toxic flows (attack chains across findings), a recommendation and the engines that ran:</p>
+<div class="code">
+<div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#eye"/></svg>Example output</div>
 <pre>Risk score:   9.8 / 10  CRITICAL
 Findings:     7
 Toxic flows:  3
 Recommendation: BLOCK
 Engines:      2 of 6 ran. Not run: semgrep (not_installed), llm
               (no_api_key), magika (not_installed), sandbox (disabled_by_config)</pre>
+</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Recommendation</th><th>Meaning</th></tr></thead>
 <tbody>
@@ -141,56 +163,85 @@ Engines:      2 of 6 ran. Not run: semgrep (not_installed), llm
 
 <h2 id="suppression">Suppression</h2>
 <p>A suppression keeps the finding in the output under <code>suppressed_findings</code> or <code>accepted_findings</code>; it does not delete it. Use <code>--no-ignore</code> to see everything.</p>
-<pre><span class="dim">&lt;!-- one line --&gt;</span>
-fetch https://internal.example.com  &lt;!-- bawbel-ignore: bawbel-external-fetch --&gt;
-
-<span class="dim">&lt;!-- with a reason and reviewer --&gt;</span>
-&lt;!-- bawbel-ignore: AVE-2026-00001
+<div class="code" data-copy-all>
+<div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg>SKILL.md: ignore one line</div>
+<pre>fetch https://internal.example.com  &lt;!-- bawbel-ignore: bawbel-external-fetch --&gt;</pre>
+</div>
+<div class="code" data-copy-all>
+<div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg>SKILL.md: ignore with a reason and reviewer</div>
+<pre>&lt;!-- bawbel-ignore: AVE-2026-00001
      reason: Internal registry endpoint, not attacker-controlled
      reviewer: your-handle
      reviewed: 2026-12-19
---&gt;
-
-<span class="dim">&lt;!-- an accepted risk that resurfaces after its expiry --&gt;</span>
-&lt;!-- bawbel-accept: AVE-2026-00047
+--&gt;</pre>
+</div>
+<div class="code" data-copy-all>
+<div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg>SKILL.md: accept a risk until a date</div>
+<pre>&lt;!-- bawbel-accept: AVE-2026-00047
      reason: Placeholder replaced at deploy time
      reviewer: your-handle
      reviewed: 2026-12-19
      expires: 2027-03-19
 --&gt;</pre>
+</div>
 <p>Or let the CLI write the comment:</p>
-<pre>bawbel accept AVE-2026-00047 ./SKILL.md --line 3 \
+<div class="code" data-copy-lines>
+<div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#term"/></svg>Terminal</div>
+<ul class="cmds">
+<li><code>bawbel accept AVE-2026-00047 ./SKILL.md --line 3 \
   --reason "Placeholder value, replaced at deploy" \
-  --type accepted-risk --expires 90d
-bawbel accept --list                          <span class="dim"># every accepted finding</span>
-bawbel accept --expiring-soon --within 30     <span class="dim"># for CI</span></pre>
+  --type accepted-risk --expires 90d</code><span class="note-c">Write the comment for one finding</span></li>
+<li><code>bawbel accept --list</code><span class="note-c">Every accepted finding</span></li>
+<li><code>bawbel accept --expiring-soon --within 30</code><span class="note-c">Accepted findings that expire within 30 days, for CI</span></li>
+</ul>
+</div>
 <p>A <code>.bawbelignore</code> file excludes paths with gitignore-style patterns.</p>
 
 <h2 id="pins">Pins and drift</h2>
 <p>Pin skill files after you review them. A later change to a pinned file is reported, so an edit after review shows up in CI and in code review.</p>
-<pre>bawbel pin ./skills/                          <span class="dim"># writes .bawbel-pins.json</span>
-bawbel check-pins ./skills/                   <span class="dim"># reports drift, exit 0</span>
-bawbel check-pins ./skills/ --fail-on-drift   <span class="dim"># exit 2 on drift</span></pre>
+<div class="code" data-copy-lines>
+<div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#term"/></svg>Terminal</div>
+<ul class="cmds">
+<li><code>bawbel pin ./skills/</code><span class="note-c">Writes .bawbel-pins.json</span></li>
+<li><code>bawbel check-pins ./skills/</code><span class="note-c">Reports drift, exit 0</span></li>
+<li><code>bawbel check-pins ./skills/ --fail-on-drift</code><span class="note-c">Exit 2 on drift</span></li>
+</ul>
+</div>
 <p>Commit <code>.bawbel-pins.json</code> so the whole team checks against the same hashes.</p>
 
 <h2 id="ci">CI and pre-commit</h2>
 <h3>GitHub Actions</h3>
-<pre><span class="dim"># the SARIF upload needs: permissions: security-events: write</span>
-- name: Bawbel scan
-  id: bawbel
-  uses: bawbel/integrations@v1
-  with:
-    path: ./skills/
-    fail-on-severity: high
-    format: sarif
-
-- name: Upload to GitHub code scanning
-  if: always()
-  uses: github/codeql-action/upload-sarif@&lt;commit SHA&gt;  <span class="dim"># v4</span>
-  with:
-    sarif_file: ${{ steps.bawbel.outputs.sarif-file }}</pre>
-<p>Pin every action to a full commit SHA, with the version in a comment. The action is maintained in <a href="https://github.com/bawbel/integrations">bawbel/integrations</a>.</p>
+<div class="code" data-copy-all>
+<div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg>.github/workflows/bawbel.yml</div>
+<pre>name: Bawbel
+on: [push, pull_request]
+permissions:
+  contents: read
+  security-events: write   <span class="dim"># for the SARIF upload</span>
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 <span class="dim"># v7.0.1</span>
+      - name: Bawbel scan
+        id: bawbel
+        uses: bawbel/integrations@922b97f6bccc4c7c184c4fd8aec15a9a856be5a6 <span class="dim"># main, 2026-12-02</span>
+        with:
+          path: ./skills/
+          fail-on-severity: high
+          format: sarif
+          version: "1.4.0"
+          extras: yara
+      - name: Upload to GitHub code scanning
+        if: always() &amp;&amp; steps.bawbel.outputs.sarif-file != ''
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c <span class="dim"># v4.39.7</span>
+        with:
+          sarif_file: ${{ steps.bawbel.outputs.sarif-file }}</pre>
+</div>
+<p>Every action here is pinned to a full commit SHA. The Bawbel action is pinned to a commit on <code>main</code> on purpose: up to tag <code>v1.1.0</code> it could report a scan that failed as clean, and no release tag has the fix yet. On a pull request from a fork, GitHub gives the job a read-only token, so the upload step fails there. The action is maintained in <a href="https://github.com/bawbel/integrations">bawbel/integrations</a>.</p>
 <h3>pre-commit</h3>
+<div class="code" data-copy-all>
+<div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg>.pre-commit-config.yaml</div>
 <pre>repos:
   - repo: local
     hooks:
@@ -199,7 +250,8 @@ bawbel check-pins ./skills/ --fail-on-drift   <span class="dim"># exit 2 on drif
         entry: python -m scanner.bawbel_pre_commit --fail-on-severity high
         language: python
         additional_dependencies: ["bawbel-scanner==1.4.0"]
-        files: \.(md|json|ya?ml|txt)$</pre>
+        files: \.(md|markdown|json|ya?ml|toml|txt)$</pre>
+</div>
 
 <h2 id="config">Configuration</h2>
 <p>Environment variables, or a <code>bawbel.yml</code> written by <code>bawbel init</code>. The full list is in the <a href="https://github.com/bawbel/scanner/blob/main/docs/guides/configuration.md">configuration guide</a>.</p>
@@ -273,10 +325,6 @@ bawbel check-pins ./skills/ --fail-on-drift   <span class="dim"># exit 2 on drif
     <nav aria-label="Footer"><a href="/">Home</a><a href="/docs/gate/">Gate docs</a><a href="https://aveproject.org">AVE</a><a href="https://github.com/bawbel/scanner/blob/main/SECURITY.md">Security policy</a></nav>
   </div>
 </footer>
-<script>
-document.getElementById('themeBtn').addEventListener('click',function(){var r=document.documentElement;var d=r.dataset.theme!=="dark";r.dataset.theme=d?"dark":"light";this.setAttribute("aria-label",d?"Switch to light theme":"Switch to dark theme");try{localStorage.setItem("bawbel-theme",r.dataset.theme)}catch(e){}});
-(function(){var b=document.getElementById('themeBtn');if(document.documentElement.dataset.theme==="dark")b.setAttribute("aria-label","Switch to light theme")})();
-document.getElementById('menuBtn').addEventListener('click',function(){var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)});
-</script>
+<script src="/assets/site.js"></script>
 </body>
 </html>
