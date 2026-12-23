@@ -99,7 +99,7 @@
     <div>
       <p class="eyebrow">bawbel-scanner</p>
       <h2>A result you can act on, and know the limits of</h2>
-      <p class="muted">Each finding names its AVE record, its OWASP AIVSS v0.8 score and the line that matched. The result says which engines ran and which did not, and a directory scan lists the files it did not read, so a clean result is never taken for more coverage than it had.</p>
+      <p class="muted">Each finding names its AVE record, its OWASP AIVSS v0.8 score and the line that matched. The result says which engines ran and which did not, and a directory scan lists the files it did not read. It does not analyse scripts bundled with a skill.</p>
       <p class="muted">Release 1.4.0 cuts noise on documentation. On the public <code>anthropics/skills</code> repository at commit <code>c82f95b</code>, 1.3.0 reported a HIGH or CRITICAL finding in all 19 skill folders; 1.4.0 reports one in 3. The project's attack fixture is still reported CRITICAL.</p>
       <div class="install"><span class="p">$</span><code id="cmdScanner">pipx install "bawbel-scanner[yara]"</code><button class="copy" data-copy="cmdScanner">Copy</button></div>
       <p class="small muted">Then <code>bawbel scan ./skills/ --recursive</code>. Other install options are in the <a href="/docs/#install">docs</a>.</p>
