@@ -107,6 +107,8 @@
       <p class="small muted">Then <code>bawbel scan ./skills/ --recursive</code>. Other install options are in the <a href="/docs/#install">docs</a>.</p>
     </div>
     <div>
+<div class="code">
+<div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#eye"/></svg>Example output</div>
 <pre><span class="dim">$ bawbel scan malicious_skill.md</span>
 
 <span class="crit">CRITICAL</span>  AVE-2026-00001
@@ -128,6 +130,7 @@ Toxic flows:     3
 Engines:         2 of 6 ran. Not run: semgrep (not_installed),
                  llm (no_api_key), magika (not_installed),
                  sandbox (disabled_by_config)</pre>
+</div>
       <p class="small muted">Shortened from a real run on the project's test fixture. Exit code 2 with <code>--fail-on-severity high</code>.</p>
     </div>
   </div>
@@ -147,6 +150,8 @@ Engines:         2 of 6 ran. Not run: semgrep (not_installed),
       <div class="install"><span class="p">$</span><code id="cmdGate">pipx install bawbel-gate==0.2.0rc1</code><button class="copy" data-copy="cmdGate"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
     </div>
     <div>
+<div class="code">
+<div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#eye"/></svg>Example output</div>
 <pre><span class="dim"># the agent asks for a tool call the manifest does not grant</span>
 {"jsonrpc":"2.0","id":7,"error":{"code":-32031,
   "message":"bawbel-gate: denied",
@@ -157,6 +162,7 @@ Engines:         2 of 6 ran. Not run: semgrep (not_installed),
 
 <span class="dim">$ bawbel-gate posture --audit-log gate.audit.jsonl</span>
 <span class="dim"># denies by reason, approvals, drift events per server</span></pre>
+</div>
       <div class="note"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#info"/></svg><p><b>What the gate does not do.</b> It enforces only on traffic routed through it: an agent with a shell, direct network access or another MCP configuration has another route. It does not sandbox the servers it starts. Its audit record of a call is written after the call is forwarded. The full list is in the <a href="/docs/gate/#limits">gate docs</a>.</p></div>
     </div>
   </div>
@@ -271,10 +277,14 @@ Engines:         2 of 6 ran. Not run: semgrep (not_installed),
   <div class="wrap read">
     <p class="eyebrow">Get started</p>
     <h2>Scan a skill folder in a minute</h2>
-<pre><span class="dim"># one tool environment, no clash with your system Python</span>
-pipx install "bawbel-scanner[yara]"
-bawbel scan ./skills/ --recursive
-bawbel scan ./skills/ --recursive --format sarif &gt; bawbel.sarif</pre>
+<div class="code" data-copy-lines>
+<div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#term"/></svg>Terminal</div>
+<ul class="cmds">
+<li><code>pipx install "bawbel-scanner[yara]"</code><span class="note-c">Its own environment, no clash with your system Python</span></li>
+<li><code>bawbel scan ./skills/ --recursive</code><span class="note-c">Scan every skill in the folder</span></li>
+<li><code>bawbel scan ./skills/ --recursive --format sarif &gt; bawbel.sarif</code><span class="note-c">Write SARIF for code scanning</span></li>
+</ul>
+</div>
     <p class="muted">Found a wrong finding, or a gap? Open an issue on <a href="https://github.com/bawbel/scanner/issues">bawbel/scanner</a> or <a href="https://github.com/bawbel/gate/issues">bawbel/gate</a>. A file that produces a wrong result is the most useful report.</p>
   </div>
 </section>
@@ -294,11 +304,6 @@ bawbel scan ./skills/ --recursive --format sarif &gt; bawbel.sarif</pre>
   </div>
 </footer>
 
-<script>
-document.getElementById('themeBtn').addEventListener('click',function(){var r=document.documentElement;var d=r.dataset.theme!=="dark";r.dataset.theme=d?"dark":"light";this.setAttribute("aria-label",d?"Switch to light theme":"Switch to dark theme");try{localStorage.setItem("bawbel-theme",r.dataset.theme)}catch(e){}});
-(function(){var b=document.getElementById('themeBtn');if(document.documentElement.dataset.theme==="dark")b.setAttribute("aria-label","Switch to light theme")})();
-document.getElementById('menuBtn').addEventListener('click',function(){var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)});
-document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copy).textContent;navigator.clipboard.writeText(t).then(function(){var s=b.querySelector('span');s.textContent='Copied';setTimeout(function(){s.textContent='Copy'},1600)})})});
-</script>
+<script src="/assets/site.js"></script>
 </body>
 </html>
