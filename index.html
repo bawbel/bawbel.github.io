@@ -17,7 +17,7 @@
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="/"><img src="/assets/bawbel-logo.svg" alt="" width="30" height="30">Bawbel</a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"/></svg>Menu</button>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#scanner">Scanner</a>
       <a href="#gate">Gate</a>
@@ -25,7 +25,7 @@
       <a href="#frameworks">Frameworks</a>
       <a href="/docs/">Docs</a>
       <a href="https://aveproject.org">AVE</a>
-      <a class="gh" href="https://github.com/bawbel">GitHub</a>
+      <a class="gh" href="https://github.com/bawbel"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#code"/></svg>GitHub</a>
     </nav>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
   </div>
@@ -37,15 +37,15 @@
   <div class="wrap">
     <p class="eyebrow">Open source, Apache 2.0</p>
     <h1>Security for AI agents and their tools</h1>
-    <p class="lede">Check an agent skill or MCP server before you connect it. Control what an agent can call once it runs. Every finding and every decision carries an identifier from AVE, an open classification of agent attack behavior, so your team and your tools can compare results.</p>
+    <p class="lede">Check an agent skill or MCP server before you connect it. Control what an agent can call once it runs. Every scanner finding carries an identifier from AVE, an open classification of agent attack behavior, so your team and your tools can compare results.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="/docs/">Scanner docs</a>
-      <a class="btn btn-ghost" href="/docs/gate/">Gate docs</a>
+      <a class="btn btn-primary" href="/docs/"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#scan"/></svg>Scanner docs</a>
+      <a class="btn btn-ghost" href="/docs/gate/"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#gate"/></svg>Gate docs</a>
     </div>
     <p class="small muted">Mapped to OWASP MCP Top 10, OWASP Top 10 for Agentic Applications, MITRE ATLAS and NIST AI RMF. <a href="#frameworks">See the coverage</a></p>
     <div class="status">
-      <span class="pill"><b>bawbel-scanner 1.4.0</b> stable</span>
-      <span class="pill pre"><b>bawbel-gate 0.2.0rc1</b> pre-release</span>
+      <span class="pill"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"/></svg><b>bawbel-scanner 1.4.0</b> stable</span>
+      <span class="pill pre"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#clock"/></svg><b>bawbel-gate 0.2.0rc1</b> pre-release</span>
     </div>
 
 <div class="stats-bar">
@@ -67,28 +67,30 @@
     <p class="lede">An agent loads instructions from skill files and tool descriptions, then acts through tools. Bawbel puts one control at each point.</p>
     <div class="grid g2" style="margin-top:2rem">
       <div class="card product">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#scan"/></svg>
         <span class="tag">Before you connect</span>
         <h3>bawbel-scanner</h3>
         <p class="muted">Reads skill files, MCP server-cards and manifests, and reports what they would tell an agent to do. It never starts an MCP server, and runs no scanned content unless you turn on the optional Docker sandbox.</p>
-        <ul class="clean">
+        <ul class="clean ticks">
           <li>Pattern, YARA and Semgrep rules, each tied to the AVE record it detects</li>
           <li>Attack chains across findings, for example a credential read plus an outbound send</li>
           <li>An ALLOW, REVIEW or BLOCK recommendation on every result, with the engines that ran</li>
           <li>Text, JSON and SARIF output for review, automation and code scanning</li>
         </ul>
-        <div class="foot"><a href="/docs/">Read the scanner docs</a><a href="https://github.com/bawbel/scanner">Source</a></div>
+        <div class="foot"><a href="/docs/">Read the scanner docs<svg class="i arr" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"/></svg></a><a href="https://github.com/bawbel/scanner">Source</a></div>
       </div>
       <div class="card product">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#gate"/></svg>
         <span class="tag">While it runs</span>
         <h3>bawbel-gate</h3>
         <p class="muted">A proxy between the agent host and its MCP servers. It decides each tool call from structured JSON-RPC, never from the model's prompts or replies, and writes every decision to a hash-chained audit log.</p>
-        <ul class="clean">
+        <ul class="clean ticks">
           <li>One capability manifest per server: a call with no matching grant is denied</li>
           <li>Session taint, plus a rule that cannot be turned off: private data, untrusted content and an outbound tool in one session need a person's approval</li>
           <li>Tool schemas pinned at review; a changed schema suspends the server</li>
           <li><code>audit verify</code> replays the log and names the first broken link</li>
         </ul>
-        <div class="foot"><a href="/docs/gate/">Read the gate docs</a><a href="https://github.com/bawbel/gate">Source</a></div>
+        <div class="foot"><a href="/docs/gate/">Read the gate docs<svg class="i arr" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"/></svg></a><a href="https://github.com/bawbel/gate">Source</a></div>
       </div>
     </div>
   </div>
@@ -99,9 +101,9 @@
     <div>
       <p class="eyebrow">bawbel-scanner</p>
       <h2>A result you can act on, and know the limits of</h2>
-      <p class="muted">Each finding names its AVE record, its OWASP AIVSS v0.8 score and the line that matched. The result says which engines ran and which did not, and a directory scan lists the files it did not read. It does not analyse scripts bundled with a skill.</p>
+      <p class="muted">Each finding names its AVE record and OWASP AIVSS v0.8 score, and the line that matched when the engine reports one. The result says which engines ran and which did not, and a directory scan lists the files it did not read. It does not analyse scripts bundled with a skill.</p>
       <p class="muted">Release 1.4.0 cuts noise on documentation. On the public <code>anthropics/skills</code> repository at commit <code>c82f95b</code>, 1.3.0 reported a HIGH or CRITICAL finding in all 19 skill folders; 1.4.0 reports one in 3. The project's attack fixture is still reported CRITICAL.</p>
-      <div class="install"><span class="p">$</span><code id="cmdScanner">pipx install "bawbel-scanner[yara]"</code><button class="copy" data-copy="cmdScanner">Copy</button></div>
+      <div class="install"><span class="p">$</span><code id="cmdScanner">pipx install "bawbel-scanner[yara]"</code><button class="copy" data-copy="cmdScanner"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
       <p class="small muted">Then <code>bawbel scan ./skills/ --recursive</code>. Other install options are in the <a href="/docs/#install">docs</a>.</p>
     </div>
     <div>
@@ -142,7 +144,7 @@ Engines:         2 of 6 ran. Not run: semgrep (not_installed),
         <li><h3>The rule of two</h3><p class="muted">Private data, untrusted content and an outbound tool in one session force at least an approval. No manifest field, flag or variable turns this off.</p></li>
       </ol>
       <p class="small muted">Start in learning mode to record what the agent calls, draft manifests from it, review them, then enforce. Interfaces may change before 1.0.</p>
-      <div class="install"><span class="p">$</span><code id="cmdGate">pipx install bawbel-gate==0.2.0rc1</code><button class="copy" data-copy="cmdGate">Copy</button></div>
+      <div class="install"><span class="p">$</span><code id="cmdGate">pipx install bawbel-gate==0.2.0rc1</code><button class="copy" data-copy="cmdGate"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
     </div>
     <div>
 <pre><span class="dim"># the agent asks for a tool call the manifest does not grant</span>
@@ -155,7 +157,7 @@ Engines:         2 of 6 ran. Not run: semgrep (not_installed),
 
 <span class="dim">$ bawbel-gate posture --audit-log gate.audit.jsonl</span>
 <span class="dim"># denies by reason, approvals, drift events per server</span></pre>
-      <div class="note"><p><b>What the gate does not do.</b> It enforces only on traffic routed through it: an agent with a shell, direct network access or another MCP configuration has another route. It does not sandbox the servers it starts. Its audit record of a call is written after the call is forwarded. The full list is in the <a href="/docs/gate/#limits">gate docs</a>.</p></div>
+      <div class="note"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#info"/></svg><p><b>What the gate does not do.</b> It enforces only on traffic routed through it: an agent with a shell, direct network access or another MCP configuration has another route. It does not sandbox the servers it starts. Its audit record of a call is written after the call is forwarded. The full list is in the <a href="/docs/gate/#limits">gate docs</a>.</p></div>
     </div>
   </div>
 </section>
@@ -167,26 +169,32 @@ Engines:         2 of 6 ran. Not run: semgrep (not_installed),
     <p class="lede">Bawbel is built to leave evidence you can check yourself, in formats your existing tools already read.</p>
     <div class="grid g3" style="margin-top:2rem">
       <div class="card">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#evidence"/></svg>
         <h3>Evidence</h3>
         <p class="muted">Scanner: JSON and SARIF with the recommendation, the engines that ran or failed, and the files not read. Gate: an append-only, hash-chained audit log with one reason per deny; arguments are stored as a SHA-256 hash, never as text.</p>
       </div>
       <div class="card">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#tag"/></svg>
         <h3>A shared language</h3>
         <p class="muted">Findings carry AVE identifiers and OWASP AIVSS v0.8 scores, and AVE records map to OWASP MCP Top 10, MITRE ATLAS and NIST AI RMF. Your team files a finding under the category it already uses: <a href="#frameworks">see the mappings</a>.</p>
       </div>
       <div class="card">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#out"/></svg>
         <h3>What leaves the machine</h3>
         <p class="muted">The scanner's pattern, YARA and Semgrep stages send nothing; the optional LLM stage sends file content to the provider you configure. The gate has no telemetry; its only outbound connection is <code>enroll</code>, to a hub you name.</p>
       </div>
       <div class="card">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#box"/></svg>
         <h3>Supply chain</h3>
         <p class="muted">Apache 2.0 source on GitHub. Releases are built in CI and published to PyPI with trusted publishing, and every GitHub Action in the release path is pinned to a commit. Each repository documents how to verify a release.</p>
       </div>
       <div class="card">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#limit"/></svg>
         <h3>Stated limits</h3>
         <p class="muted">Each repository lists what its tool does not catch, and the scanner pins each known miss with a test that fails when a rule starts catching it, so the list stays current.</p>
       </div>
       <div class="card">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#host"/></svg>
         <h3>Your data stays yours</h3>
         <p class="muted">No account, no sign-up, no hosted service in the path. Both tools run where you run them, on files and traffic you choose.</p>
       </div>
@@ -212,6 +220,7 @@ Engines:         2 of 6 ran. Not run: semgrep (not_installed),
 
     <div class="grid g2" style="margin-top:2rem">
       <div class="card">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#layers"/></svg>
         <span class="tag">One finding, five references</span>
         <h3>A skill file that fetches its instructions from a URL</h3>
         <ul class="clean">
@@ -224,6 +233,7 @@ Engines:         2 of 6 ran. Not run: semgrep (not_installed),
         <p class="small muted">From the <a href="https://api.aveproject.org/records/AVE-2026-00001">AVE record</a>.</p>
       </div>
       <div class="card">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#info"/></svg>
         <span class="tag">Before you cite it</span>
         <h3>What a mapping does and does not say</h3>
         <ul class="clean limits">
@@ -243,15 +253,15 @@ Engines:         2 of 6 ran. Not run: semgrep (not_installed),
       <p class="eyebrow">The standard underneath</p>
       <h2>AVE: one name for one attack behavior</h2>
       <p class="muted">AVE (Agentic Vulnerability Enumeration) classifies what an agent component does, for example fetching remote content and treating it as instructions, rather than a string it contains. Each record has a stable identifier, an OWASP AIVSS v0.8 score and framework mappings. AVE is governed as its own project; Bawbel implements it and does not change it.</p>
-      <p><a href="https://aveproject.org">Browse the AVE records</a></p>
+      <p><a href="https://aveproject.org">Browse the AVE records<svg class="i arr" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"/></svg></a></p>
     </div>
     <div class="card">
       <span class="tag">Fits into</span>
       <ul class="clean">
-        <li>GitHub code scanning, through SARIF and the <code>bawbel/integrations</code> action</li>
-        <li>pre-commit, on staged skill and config files</li>
-        <li>VS Code, with findings shown inline</li>
-        <li>Any MCP client that starts a stdio server, through the gate</li>
+        <li class="has-i"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#trust"/></svg>GitHub code scanning, through SARIF and the <code>bawbel/integrations</code> action</li>
+        <li class="has-i"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#commit"/></svg>pre-commit, on staged skill and config files</li>
+        <li class="has-i"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#editor"/></svg>VS Code, with findings shown inline</li>
+        <li class="has-i"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#plug"/></svg>Any MCP client that starts a stdio server, through the gate</li>
       </ul>
     </div>
   </div>
@@ -288,7 +298,7 @@ bawbel scan ./skills/ --recursive --format sarif &gt; bawbel.sarif</pre>
 document.getElementById('themeBtn').addEventListener('click',function(){var r=document.documentElement;var d=r.dataset.theme!=="dark";r.dataset.theme=d?"dark":"light";this.setAttribute("aria-label",d?"Switch to light theme":"Switch to dark theme");try{localStorage.setItem("bawbel-theme",r.dataset.theme)}catch(e){}});
 (function(){var b=document.getElementById('themeBtn');if(document.documentElement.dataset.theme==="dark")b.setAttribute("aria-label","Switch to light theme")})();
 document.getElementById('menuBtn').addEventListener('click',function(){var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)});
-document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copy).textContent;navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)})})});
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copy).textContent;navigator.clipboard.writeText(t).then(function(){var s=b.querySelector('span');s.textContent='Copied';setTimeout(function(){s.textContent='Copy'},1600)})})});
 </script>
 </body>
 </html>
