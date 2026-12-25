@@ -37,14 +37,14 @@
   <div class="wrap">
     <p class="eyebrow">Open source, Apache 2.0</p>
     <h1>Security for AI agents and their tools</h1>
-    <p class="lede">Check an agent skill or MCP server before you connect it. Control what an agent can call once it runs. Every scanner finding carries an identifier from AVE, an open classification of agent attack behavior, so your team and your tools can compare results.</p>
+    <p class="lede">Check an agent skill or MCP server before you connect it. Control what an agent can call once it runs. Most scanner findings carry an identifier from AVE, an open classification of agent attack behavior, so your team and your tools can compare results.</p>
     <div class="actions">
       <a class="btn btn-primary" href="/docs/"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#scan"/></svg>Scanner docs</a>
       <a class="btn btn-ghost" href="/docs/gate/"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#gate"/></svg>Gate docs</a>
     </div>
     <p class="small muted">Mapped to OWASP MCP Top 10, OWASP Top 10 for Agentic Applications, MITRE ATLAS and NIST AI RMF. <a href="#frameworks">See the coverage</a></p>
     <div class="status">
-      <span class="pill"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"/></svg><b>bawbel-scanner 1.4.0</b> stable</span>
+      <span class="pill"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"/></svg><b>bawbel-scanner 1.5.0</b> stable</span>
       <span class="pill pre"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#clock"/></svg><b>bawbel-gate 0.2.0rc2</b> pre-release</span>
     </div>
 
@@ -101,8 +101,8 @@
     <div>
       <p class="eyebrow">bawbel-scanner</p>
       <h2>A result you can act on, and know the limits of</h2>
-      <p class="muted">Each finding names its AVE record and OWASP AIVSS v0.8 score, and the line that matched when the engine reports one. The result says which engines ran and which did not, and a directory scan lists the files it did not read. It does not analyse scripts bundled with a skill.</p>
-      <p class="muted">Release 1.4.0 cuts noise on documentation. On the public <code>anthropics/skills</code> repository at commit <code>c82f95b</code>, 1.3.0 reported a HIGH or CRITICAL finding in all 19 skill folders; 1.4.0 reports one in 3. The project's attack fixture is still reported CRITICAL.</p>
+      <p class="muted">Each finding shows its AVE record, when one exists, and its OWASP AIVSS v0.8 score, and the line that matched when the engine reports one. The result says which engines ran and which did not, and a directory scan lists the files it did not read. It does not analyse scripts bundled with a skill.</p>
+      <p class="muted">Release 1.5.0 recommends <code>REVIEW</code>, not <code>ALLOW</code>, for a skill folder with a script it did not read, and names the file. A harmless script gets the same result: it tells you what to read yourself. A pipeline can fail on it with <code>--fail-on-recommendation review</code>.</p>
       <div class="install"><span class="p">$</span><code id="cmdScanner">pipx install "bawbel-scanner[yara]"</code><button class="copy" data-copy="cmdScanner"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
       <p class="small muted">Then <code>bawbel scan ./skills/ --recursive</code>. Other install options are in the <a href="/docs/#install">docs</a>.</p>
     </div>
@@ -212,7 +212,7 @@ Engines:         2 of 6 ran. Not run: semgrep (not_installed),
   <div class="wrap">
     <p class="eyebrow">Frameworks and compliance</p>
     <h2>Maps to the frameworks you already report against</h2>
-    <p class="lede">Every finding names an AVE record, and AVE records carry mappings to OWASP, MITRE and NIST. Your team can put a finding in the risk register, or in a report, under the category it already uses.</p>
+    <p class="lede">Most findings name an AVE record, and AVE records carry mappings to OWASP, MITRE and NIST. Your team can put a finding in the risk register, or in a report, under the category it already uses.</p>
     <div class="table-wrap" style="margin-top:2rem"><table>
       <thead><tr><th>Framework</th><th>What you can cite</th><th>Active AVE records mapped</th><th>Where you find it</th></tr></thead>
       <tbody>
