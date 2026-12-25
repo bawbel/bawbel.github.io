@@ -55,7 +55,7 @@
 </aside>
 
 <article>
-<p class="eyebrow">bawbel-gate 0.2.0rc1, pre-release</p>
+<p class="eyebrow">bawbel-gate 0.2.0rc2, pre-release</p>
 <h1>Gate documentation</h1>
 <p class="lede">bawbel-gate is a stdio MCP server that sits between your MCP client and your MCP servers. It decides each tool call from structured JSON-RPC, never from the model's prompts or replies, and writes every decision to a hash-chained audit log.</p>
 <div class="note"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#info"/></svg><p>Pre-release. The enforcement core, integrity pinning, learning mode and the embedded console are implemented. Interfaces may change between minor versions before 1.0. Read <a href="#limits">Known limits</a> before you rely on it.</p></div>
@@ -73,9 +73,9 @@
 <div class="code" data-copy-lines>
 <div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#term"/></svg>Terminal: pick one</div>
 <ul class="cmds">
-<li><code>pipx install bawbel-gate==0.2.0rc1</code><span class="note-c">With pipx</span></li>
-<li><code>uv tool install bawbel-gate==0.2.0rc1</code><span class="note-c">Or with uv</span></li>
-<li><code>pip install bawbel-gate==0.2.0rc1</code><span class="note-c">Or with pip, inside a virtualenv</span></li>
+<li><code>pipx install bawbel-gate==0.2.0rc2</code><span class="note-c">With pipx</span></li>
+<li><code>uv tool install bawbel-gate==0.2.0rc2</code><span class="note-c">Or with uv</span></li>
+<li><code>pip install bawbel-gate==0.2.0rc2</code><span class="note-c">Or with pip, inside a virtualenv</span></li>
 </ul>
 </div>
 <div class="code" data-copy-lines>
@@ -85,7 +85,7 @@
 </ul>
 </div>
 <p>Python 3.10 or later. Supported in CI on Linux (3.10 to 3.12), macOS and Windows (3.12). Your MCP client starts <code>bawbel-gate</code> by name, so it must be on the client's <code>PATH</code>: run <code>pipx ensurepath</code> if pipx says its directory is not.</p>
-<p>If pipx reports <code>File exists at ~/.local/bin/bawbel-gate</code>, an earlier <code>pip install --user</code> left a launcher there. Remove it, then run <code>pipx install --force bawbel-gate==0.2.0rc1</code>. To check where a release came from, see <a href="https://github.com/bawbel/gate/blob/main/docs/VERIFYING-RELEASES.md">Verifying releases</a>.</p>
+<p>If pipx reports <code>File exists at ~/.local/bin/bawbel-gate</code>, an earlier <code>pip install --user</code> left a launcher there. Remove it, then run <code>pipx install --force bawbel-gate==0.2.0rc2</code>. To check where a release came from, see <a href="https://github.com/bawbel/gate/blob/main/docs/VERIFYING-RELEASES.md">Verifying releases</a>.</p>
 
 <h2 id="config">1. Write gate.yaml</h2>
 <div class="code" data-copy-all>
@@ -102,7 +102,12 @@ servers:
     args: []
     manifest: manifests/github-mcp.cap.yaml</pre>
 </div>
-<p>Manifest paths resolve relative to the directory of <code>gate.yaml</code>. Every server needs a manifest, in learning mode too. In this version upstream servers inherit the gate's environment: put their credentials in the gate's client entry and remove them from the upstream entries.</p>
+<p>Manifest paths resolve relative to the directory of <code>gate.yaml</code>. Every server needs a manifest, in learning mode too. A server does not inherit the gate's environment. It starts with a short baseline, such as <code>PATH</code> and <code>HOME</code>, and the variables its manifest names. Put the credentials in the gate's client entry, and name each one in the manifest of the server that needs it:</p>
+<div class="code" data-copy-all>
+<div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg>In the manifest, for example manifests/github-mcp.cap.yaml</div>
+<pre>environment:
+  allow: [GITHUB_TOKEN]</pre>
+</div>
 
 <h2 id="client">2. Point your MCP client at the gate</h2>
 <div class="code" data-copy-all>
@@ -166,9 +171,7 @@ grants:
 <li><code>bawbel-gate lint manifests/prod --forbid-effect allow --tools-with external_comms</code><span class="note-c">Fail if a server that can send data out has an allow grant</span></li>
 <li><code>bawbel-gate verify github-tools.json manifests/github-mcp.cap.yaml</code><span class="note-c">Compare the tool schema with the pin</span></li>
 <li><code>bawbel-gate verify github-tools.json manifests/github-mcp.cap.yaml --accept</code><span class="note-c">Write the pin</span></li>
-<li><code>curl -fsSLO https://raw.githubusercontent.com/bawbel/gate/v0.2.0rc1/mitigations/ave-mitigations.json</code><span class="note-c">Get the mitigations file, which the PyPI package does not include</span></li>
 <li><code>bawbel-gate harden --ave AVE-2026-00041 \
-  --mitigations ave-mitigations.json \
   --manifest manifests/github-mcp.cap.yaml</code><span class="note-c">Show the change an AVE mitigation would make</span></li>
 </ul>
 </div>
@@ -216,7 +219,9 @@ grants:
 <tr><td><code>guard:byte_cap</code></td><td>An argument exceeded the outbound byte cap</td></tr>
 <tr><td><code>approval_denied</code></td><td>The approval was denied</td></tr>
 <tr><td><code>approval_timeout</code></td><td>No answer within <code>approval.timeout_seconds</code></td></tr>
-<tr><td><code>drift:suspended</code></td><td>The server is suspended after tool-schema drift</td></tr>
+<tr><td><code>drift:suspended</code></td><td>The server is suspended: its tool schema changed, or it refused the handshake</td></tr>
+<tr><td><code>upstream_unavailable</code></td><td>The server failed, for example it exited or wrote output the gate cannot read. The other servers keep working</td></tr>
+<tr><td><code>audit_unavailable</code></td><td>The audit record could not be written, so the call was not forwarded</td></tr>
 </tbody></table></div>
 
 <h2 id="network">Network behavior</h2>
@@ -231,8 +236,9 @@ grants:
 <h2 id="limits">Known limits</h2>
 <ul class="clean limits">
 <li>The gate enforces on traffic routed through it. An agent with a shell, direct network access or another MCP configuration has another route.</li>
-<li>It does not sandbox the servers it starts. Each runs as a child process with the gate's environment, files and network, and a server's startup code runs with your rights: scan and review a server before you add it.</li>
-<li>The audit record of a call is written after the call is forwarded. If the write fails, the call has already reached the server.</li>
+<li>It does not sandbox the servers it starts. Each runs as a child process with your files and network, and a server's startup code runs with your rights: scan and review a server before you add it.</li>
+<li>The audit record is written before the call is forwarded, and a call that cannot be recorded is denied. The record says the gate decided to forward the call. It does not say that the server received it or that it succeeded.</li>
+<li>There is no time limit on a server. One that stays up and never answers holds the gate, and the other servers with it.</li>
 <li><code>audit verify</code> accepts a gap in the record sequence, and a log cut short at its end verifies unless you keep its chain head elsewhere.</li>
 <li>A tool description that changes during a session is not re-checked; schemas are compared at session start.</li>
 <li><code>posture</code> shows 0 for approval timeouts and chain gaps whatever the log holds.</li>
