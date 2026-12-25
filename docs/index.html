@@ -54,9 +54,9 @@
 </aside>
 
 <article>
-<p class="eyebrow">bawbel-scanner 1.4.0</p>
+<p class="eyebrow">bawbel-scanner 1.5.0</p>
 <h1>Scanner documentation</h1>
-<p class="lede">bawbel-scanner reads agent skill files, MCP server-cards and manifests, and reports what they would instruct an agent to do. It never starts an MCP server. Each finding names an <a href="https://aveproject.org">AVE</a> record and an OWASP AIVSS v0.8 score.</p>
+<p class="lede">bawbel-scanner reads agent skill files, MCP server-cards and manifests, and reports what they would instruct an agent to do. It never starts an MCP server. Each finding has an OWASP AIVSS v0.8 score and, when one exists, an <a href="https://aveproject.org">AVE</a> record.</p>
 
 <h2 id="install">Install</h2>
 <p>Python 3.10 or later. The scanner is a command line tool, so install it in an environment of its own with pipx or uv:</p>
@@ -113,8 +113,8 @@ Engines:      2 of 6 ran. Not run: semgrep (not_installed), llm
 <div class="table-wrap"><table>
 <thead><tr><th>Recommendation</th><th>Meaning</th></tr></thead>
 <tbody>
-<tr><td><code>ALLOW</code></td><td>No findings and no toxic flows from the engines that ran, no engine failed, and every engine named in <code>--require-engines</code> ran</td></tr>
-<tr><td><code>REVIEW</code></td><td>Findings or toxic flows are present and none is blocking; or no findings, but an engine failed or a required engine did not run</td></tr>
+<tr><td><code>ALLOW</code></td><td>No findings and no toxic flows from the engines that ran, no engine failed, every engine named in <code>--require-engines</code> ran, and no script was left unread</td></tr>
+<tr><td><code>REVIEW</code></td><td>Findings or toxic flows are present and none is blocking; or no findings, but an engine failed, a required engine did not run, a script in the folder was not read, or a HIGH or CRITICAL match is inside a code block</td></tr>
 <tr><td><code>BLOCK</code></td><td>A finding at or above the <code>--fail-on-severity</code> threshold, or any CRITICAL toxic flow</td></tr>
 <tr><td><code>null</code></td><td>The scan of that file failed, or the command does not compute one (only <code>bawbel scan</code> does)</td></tr>
 </tbody></table></div>
@@ -128,8 +128,9 @@ Engines:      2 of 6 ran. Not run: semgrep (not_installed), llm
 <tr><td><code>1</code></td><td><code>bawbel scan</code>: the path was rejected before scanning, for example a symlink. <code>bawbel report</code>: it found vulnerabilities</td></tr>
 <tr><td><code>2</code></td><td><code>--fail-on-severity</code>: a finding at or above the threshold. Also a usage error, such as a path that does not exist</td></tr>
 <tr><td><code>3</code></td><td><code>--require-engines</code>: a named engine did not run. Takes precedence over <code>2</code></td></tr>
+<tr><td><code>4</code></td><td><code>--fail-on-recommendation</code>: a result reached the level you chose, a file could not be scanned, or there was nothing to scan. <code>3</code> and <code>2</code> take precedence</td></tr>
 </tbody></table></div>
-<p>The exit code does not separate <code>ALLOW</code> from <code>REVIEW</code>, and a CRITICAL toxic flow gives <code>BLOCK</code> without changing it. A gate that must act on either reads <code>recommendation</code> from the JSON.</p>
+<p>Without <code>--fail-on-recommendation</code>, the exit code does not separate <code>ALLOW</code> from <code>REVIEW</code>, a CRITICAL toxic flow gives <code>BLOCK</code> without changing it, and a file that could not be scanned exits <code>0</code>. In a pipeline, use <code>--fail-on-recommendation review</code>.</p>
 
 <h2 id="commands">Commands</h2>
 <div class="table-wrap"><table>
@@ -156,6 +157,7 @@ Engines:      2 of 6 ran. Not run: semgrep (not_installed), llm
 <tr><td><code>-r</code>, <code>--recursive</code></td><td>Scan a directory recursively</td></tr>
 <tr><td><code>--format text|json|sarif</code></td><td>Output format. Default <code>text</code>. SARIF is 2.1.0</td></tr>
 <tr><td><code>--fail-on-severity critical|high|medium|low</code></td><td>Exit <code>2</code> when a finding is at or above this severity</td></tr>
+<tr><td><code>--fail-on-recommendation review|block</code></td><td>Exit <code>4</code> on <code>REVIEW</code> or <code>BLOCK</code> (<code>review</code>), or only on <code>BLOCK</code> (<code>block</code>)</td></tr>
 <tr><td><code>--require-engines ENGINES</code></td><td>Comma-separated engines that must run, for example <code>yara,semgrep</code>. Exit <code>3</code> if one did not</td></tr>
 <tr><td><code>--no-ignore</code></td><td>Ignore every suppression (audit mode)</td></tr>
 <tr><td><code>-w</code>, <code>--watch</code></td><td>Re-scan on change. Needs the <code>[watch]</code> extra</td></tr>
@@ -230,7 +232,7 @@ jobs:
           path: ./skills/
           fail-on-severity: high
           format: sarif
-          version: "1.4.0"
+          version: "1.5.0"
           extras: yara
       - name: Upload to GitHub code scanning
         if: always() &amp;&amp; steps.bawbel.outputs.sarif-file != ''
@@ -249,7 +251,7 @@ jobs:
         name: bawbel scan
         entry: python -m scanner.bawbel_pre_commit --fail-on-severity high
         language: python
-        additional_dependencies: ["bawbel-scanner==1.4.0"]
+        additional_dependencies: ["bawbel-scanner==1.5.0"]
         files: \.(md|markdown|json|ya?ml|toml|txt)$</pre>
 </div>
 
