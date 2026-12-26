@@ -110,7 +110,7 @@
     a.appendChild(icon("link"));
     h.appendChild(a);
   });
-  var narrow = matchMedia("(max-width:900px)");
+  var narrow = matchMedia("(max-width:56.25em)");
   function fit() { toc.open = !narrow.matches; }
   fit();
   narrow.addEventListener("change", fit);
