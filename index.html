@@ -163,7 +163,7 @@ Engines:         2 of 6 ran. Not run: semgrep (not_installed),
 <span class="dim">$ bawbel-gate posture --audit-log gate.audit.jsonl</span>
 <span class="dim"># denies by reason, approvals, drift events per server</span></pre>
 </div>
-      <div class="note"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#info"/></svg><p><b>What the gate does not do.</b> It enforces only on traffic routed through it: an agent with a shell, direct network access or another MCP configuration has another route. It does not sandbox the servers it starts. Its audit record of a call is written after the call is forwarded. The full list is in the <a href="/docs/gate/#limits">gate docs</a>.</p></div>
+      <div class="note"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#info"/></svg><p><b>What the gate does not do.</b> It enforces only on traffic routed through it: an agent with a shell, direct network access or another MCP configuration has another route. It does not sandbox the servers it starts. Its audit record says that it decided to forward a call, not that the call succeeded. The full list is in the <a href="/docs/gate/#limits">gate docs</a>.</p></div>
     </div>
   </div>
 </section>
