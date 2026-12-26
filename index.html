@@ -3,9 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bawbel: security for AI agents and their tools</title>
-<meta name="description" content="Open-source tools to check agent skills and MCP servers before you connect them, and to control what an agent can call at runtime. Findings map to AVE and OWASP AIVSS.">
+<title>Bawbel: open-source security for AI agent skills and MCP servers</title>
+<meta name="description" content="Open-source tools to check AI agent skills and MCP servers before you connect them, and to control what an agent can call at runtime. Runs on your machine.">
 <link rel="canonical" href="https://bawbel.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bawbel">
+<meta property="og:title" content="Bawbel: open-source security for AI agent skills and MCP servers">
+<meta property="og:description" content="Open-source tools to check AI agent skills and MCP servers before you connect them, and to control what an agent can call at runtime. Runs on your machine.">
+<meta property="og:url" content="https://bawbel.io/">
+<meta property="og:image" content="https://bawbel.io/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bawbel: security for AI agents and their tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bawbel.io/#org","name":"Bawbel","url":"https://bawbel.io/","logo":"https://bawbel.io/assets/share.png","sameAs":["https://github.com/bawbel"]},{"@type":"WebSite","@id":"https://bawbel.io/#site","url":"https://bawbel.io/","name":"Bawbel","publisher":{"@id":"https://bawbel.io/#org"}},{"@type":"SoftwareApplication","name":"bawbel-scanner","description":"Reads AI agent skill files and MCP server manifests and reports what they would tell an agent to do.","applicationCategory":"SecurityApplication","url":"https://bawbel.io/docs/","downloadUrl":"https://pypi.org/project/bawbel-scanner/","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://bawbel.io/#org"}}]}</script>
 <link rel="icon" href="/assets/bawbel-logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/stage.css">
@@ -352,10 +363,10 @@ Engines:         2 of 6 ran. Not run: semgrep (not_installed),
     <div class="card">
       <span class="tag">Fits into</span>
       <ul class="clean">
-        <li class="has-i"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#trust"/></svg>GitHub code scanning, through SARIF and the <code>bawbel/integrations</code> action</li>
-        <li class="has-i"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#commit"/></svg>pre-commit, on staged skill and config files</li>
-        <li class="has-i"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#editor"/></svg>VS Code, with findings shown inline</li>
-        <li class="has-i"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#plug"/></svg>Any MCP client that starts a stdio server, through the gate</li>
+        <li class="has-i"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#trust"/></svg><span><a href="/docs/#ci">GitHub code scanning</a>, through SARIF and the <code>bawbel/integrations</code> action</span></li>
+        <li class="has-i"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#commit"/></svg><span><a href="/docs/#pre-commit">pre-commit</a>, on staged skill and config files</span></li>
+        <li class="has-i"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#editor"/></svg><span><a href="https://marketplace.visualstudio.com/items?itemName=bawbel.bawbel-scanner">VS Code</a>, with findings shown inline when you save</span></li>
+        <li class="has-i"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#plug"/></svg><span>Any MCP client that starts a stdio server, through <a href="/docs/gate/">the gate</a></span></li>
       </ul>
     </div>
   </div>
@@ -373,6 +384,7 @@ Engines:         2 of 6 ran. Not run: semgrep (not_installed),
 <li><code>bawbel scan ./skills/ --recursive --format sarif &gt; bawbel.sarif</code><span class="note-c">Write SARIF for code scanning</span></li>
 </ul>
 </div>
+    <p>Prefer your editor? <a href="https://marketplace.visualstudio.com/items?itemName=bawbel.bawbel-scanner">Install the VS Code extension</a>. It runs the same scanner and shows the result when you save a file. <a href="/docs/#vscode">How it works</a>.</p>
     <p class="muted">Found a wrong finding, or a gap? Open an issue on <a href="https://github.com/bawbel/scanner/issues">bawbel/scanner</a> or <a href="https://github.com/bawbel/gate/issues">bawbel/gate</a>. A file that produces a wrong result is the most useful report.</p>
   </div>
 </section>

@@ -3,9 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>bawbel-scanner documentation</title>
-<meta name="description" content="Install bawbel-scanner, run a scan, read the result, and use it in CI. Commands, options, exit codes, suppression and data handling.">
+<title>bawbel-scanner docs: scan AI agent skills and MCP files</title>
+<meta name="description" content="Install bawbel-scanner, scan a skill folder, read the result, and use it in CI, pre-commit and VS Code. Commands, exit codes, limits and data handling.">
 <link rel="canonical" href="https://bawbel.io/docs/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bawbel">
+<meta property="og:title" content="bawbel-scanner docs: scan AI agent skills and MCP files">
+<meta property="og:description" content="Install bawbel-scanner, scan a skill folder, read the result, and use it in CI, pre-commit and VS Code. Commands, exit codes, limits and data handling.">
+<meta property="og:url" content="https://bawbel.io/docs/">
+<meta property="og:image" content="https://bawbel.io/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bawbel: security for AI agents and their tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"bawbel-scanner docs: scan AI agent skills and MCP files","description":"Install bawbel-scanner, scan a skill folder, read the result, and use it in CI, pre-commit and VS Code. Commands, exit codes, limits and data handling.","url":"https://bawbel.io/docs/","publisher":{"@type":"Organization","name":"Bawbel","url":"https://bawbel.io/"}}]}</script>
 <link rel="icon" href="/assets/bawbel-logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
 <meta name="color-scheme" content="light dark">
@@ -41,6 +52,7 @@
   <a href="#scan-options">Scan options</a>
   <a href="#suppression">Suppression</a>
   <a href="#pins">Pins and drift</a>
+  <a href="#vscode">VS Code</a>
   <a href="#ci">CI and pre-commit</a>
   <a href="#config">Configuration</a>
   <a href="#frameworks">Framework mappings</a>
@@ -220,6 +232,26 @@ Engines:      2 of 6 ran. Not run: semgrep (not_installed), llm
 </div>
 <p>Commit <code>.bawbel-pins.json</code> so the whole team checks against the same hashes.</p>
 
+<h2 id="vscode">VS Code</h2>
+<p>The <a href="https://marketplace.visualstudio.com/items?itemName=bawbel.bawbel-scanner">Bawbel Scanner extension</a> runs the same scanner when you save a file, and underlines what it finds. Install it from the Marketplace, or from a terminal:</p>
+<div class="code" data-copy-lines>
+<div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#term"/></svg>Terminal</div>
+<ul class="cmds">
+<li><code>pipx install "bawbel-scanner[yara]"</code><span class="note-c">The scanner. If it is missing, the extension offers to install it</span></li>
+<li><code>code --install-extension bawbel.bawbel-scanner</code><span class="note-c">The extension</span></li>
+</ul>
+</div>
+<p>The status bar shows the result for the open file. The ones to know:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Status bar</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>no findings</code></td><td>The scan finished and reported nothing. This does not mean there is no risk</td></tr>
+<tr><td><code>REVIEW</code>, <code>BLOCK</code></td><td>The recommendation of the scanner. Read the findings before you use the file</td></tr>
+<tr><td><code>not scanned</code></td><td>There is no result for this file yet, or the last one is out of date</td></tr>
+<tr><td><code>scan error</code></td><td>The scan did not finish. There is no result to rely on</td></tr>
+</tbody></table></div>
+<p>The extension blocks nothing. It starts only in a workspace you trust, and it never uses the LLM stage for a scan on save. Use version 1.2.0 or later: older versions have a <a href="https://github.com/bawbel/integrations/security/advisories/GHSA-2qv8-5wpm-4vhv">security problem</a>. It has not been tested on Windows or macOS.</p>
+
 <h2 id="ci">CI and pre-commit</h2>
 <h3>GitHub Actions</h3>
 <div class="code" data-copy-all>
@@ -249,8 +281,8 @@ jobs:
         with:
           sarif_file: ${{ steps.bawbel.outputs.sarif-file }}</pre>
 </div>
-<p>Every action here is pinned to a full commit SHA. The Bawbel action is pinned to a commit on <code>main</code> on purpose: up to tag <code>v1.1.0</code> it could report a scan that failed as clean, and no release tag has the fix yet. On a pull request from a fork, GitHub gives the job a read-only token, so the upload step fails there. The action is maintained in <a href="https://github.com/bawbel/integrations">bawbel/integrations</a>.</p>
-<h3>pre-commit</h3>
+<p>Every action here is pinned to a full commit SHA. For the Bawbel action, use <code>v1.2.1</code> or later: up to <code>v1.1.0</code> it could report a scan that failed as clean. On a pull request from a fork, GitHub gives the job a read-only token, so the upload step fails there. The action is maintained in <a href="https://github.com/bawbel/integrations">bawbel/integrations</a>.</p>
+<h3 id="pre-commit">pre-commit</h3>
 <div class="code" data-copy-all>
 <div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file"/></svg>.pre-commit-config.yaml</div>
 <pre>repos:
