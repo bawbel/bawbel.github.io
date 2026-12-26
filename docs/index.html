@@ -85,6 +85,15 @@
 <tr><td><code>[magika]</code></td><td>Content-type check</td><td></td></tr>
 <tr><td><code>[all]</code></td><td>Every extra above</td><td>Includes the LLM stage</td></tr>
 </tbody></table></div>
+<h3>Docker</h3>
+<p>The image <a href="https://hub.docker.com/r/bawbel/scanner">bawbel/scanner</a> has the scanner in it, so you do not need Python. This scans the current folder, mounted read-only, with no network:</p>
+<div class="code" data-copy-lines>
+<div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#term"/></svg>Terminal</div>
+<ul class="cmds">
+<li><code>docker run --rm --network none -v "$PWD:/scan:ro" bawbel/scanner:1.5.0-full scan /scan --recursive</code><span class="note-c">Pattern engine and YARA rules</span></li>
+</ul>
+</div>
+<p>The tag <code>1.5.0</code> has the Pattern engine only. In a pipeline, name a version, not <code>latest</code>. The container runs as user 1000, so that user must be able to read the files.</p>
 <p>To check where a release came from, see <a href="https://github.com/bawbel/scanner/blob/main/docs/VERIFYING-RELEASES.md">Verifying releases</a>.</p>
 
 <h2 id="first-scan">First scan</h2>
@@ -262,7 +271,7 @@ jobs:
 <tbody>
 <tr><td><code>BAWBEL_LLM_ENABLED</code></td><td><code>true</code></td><td>Set <code>false</code> for no LLM call at all, including the false-positive filter</td></tr>
 <tr><td><code>BAWBEL_LLM_MODEL</code></td><td>auto-detected</td><td>Any LiteLLM model string</td></tr>
-<tr><td><code>BAWBEL_SANDBOX_ENABLED</code></td><td><code>false</code></td><td>Set <code>true</code> to run the Docker sandbox stage</td></tr>
+<tr><td><code>BAWBEL_SANDBOX_ENABLED</code></td><td><code>false</code></td><td>Set <code>true</code> to run the sandbox stage, which searches the text in a container and does not run the file</td></tr>
 <tr><td><code>BAWBEL_SANDBOX_NETWORK</code></td><td><code>none</code></td><td><code>none</code> keeps the sandbox off the network</td></tr>
 <tr><td><code>BAWBEL_SCAN_TIMEOUT_SEC</code></td><td><code>30</code></td><td>Timeout for the YARA and Semgrep subprocesses</td></tr>
 <tr><td><code>BAWBEL_MAX_FILE_SIZE_MB</code></td><td><code>10</code></td><td>Files larger than this are skipped</td></tr>
@@ -298,7 +307,7 @@ jobs:
 <tr><td>LLM stage (<code>[llm]</code> with an API key)</td><td>The file content, to the model provider you configure</td></tr>
 <tr><td>False-positive filter (LLM)</td><td>The file name, its directory relative to the scan root, and details of the findings it reviews</td></tr>
 <tr><td><code>ssc</code>, <code>conform</code></td><td>A request to the URL or registry you name</td></tr>
-<tr><td>Sandbox stage (off by default)</td><td>May pull a container image; runs the content in a container</td></tr>
+<tr><td>Sandbox stage (off by default)</td><td>May pull a container image. Searches the text of the file inside a container; it does not run the file</td></tr>
 </tbody></table></div>
 <p>How each row was checked, and with which versions, is in <a href="https://github.com/bawbel/scanner/blob/main/docs/DATA-EGRESS.md">DATA-EGRESS.md</a>. With <code>[llm]</code> installed, an API key in the environment is enough to start the LLM stage: set <code>BAWBEL_LLM_ENABLED=false</code> if file content must not leave the machine.</p>
 
