@@ -87,6 +87,18 @@
     add(li, code, "command: " + code.textContent);
   });
 
+  // commands wrap between words, not at the hyphens inside an option
+  document.querySelectorAll(".cmds code, .install code").forEach(function (code) {
+    if (code.children.length) return;
+    code.replaceChildren.apply(code, code.textContent.split(/( +)/).map(function (part) {
+      if (!part.trim()) return part;
+      var word = document.createElement("span");
+      word.className = "word";
+      word.textContent = part;
+      return word;
+    }));
+  });
+
   // docs pages: a link on each heading, the current section in the list, a list that starts closed on phones
   var toc = document.getElementById("toc");
   if (!toc) return;
