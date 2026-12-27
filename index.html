@@ -36,6 +36,7 @@
       <a href="#evidence">For security teams</a>
       <a href="#frameworks">Frameworks</a>
       <a href="/docs/">Docs</a>
+      <a href="/blog/">Blog</a>
       <a href="https://aveproject.org">AVE</a>
       <a class="gh" href="https://github.com/bawbel"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#code"/></svg>GitHub</a>
     </nav>
@@ -131,7 +132,7 @@ ok: 5 records, chain intact</pre>
         </div>
       </div>
     </div>
-    <p class="small muted">Both runs are recorded results from bawbel-scanner 1.5.0 and bawbel-gate 0.2.0rc2, on harmless test files and stub servers. The framework references are from the AVE records of the findings, and are not a statement of compliance. The third call needed a person's approval, and with an MCP client today that ends as a denial.</p>
+    <p class="small muted">Both runs are recorded results from bawbel-scanner 1.5.1 and bawbel-gate 0.2.0rc2, on harmless test files and stub servers. The framework references are from the AVE records of the findings, and are not a statement of compliance. The third call needed a person's approval, and with an MCP client today that ends as a denial.</p>
 
     <ul class="readers">
       <li><h2>Developers</h2><p>Check a skill or an MCP server before you add it to your agent. One command, no account.</p><a href="#start">Scan a skill folder</a></li>
@@ -143,7 +144,7 @@ ok: 5 records, chain intact</pre>
     </ul>
     <p class="small muted">Most scanner findings carry an identifier from AVE, an open classification of agent attack behavior. AVE records are mapped to OWASP MCP Top 10, OWASP Top 10 for Agentic Applications, MITRE ATLAS and NIST AI RMF. <a href="#frameworks">See the coverage</a></p>
     <div class="status">
-      <span class="pill"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"/></svg><b>bawbel-scanner 1.5.0</b> stable</span>
+      <span class="pill"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"/></svg><b>bawbel-scanner 1.5.1</b> stable</span>
       <span class="pill pre"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#clock"/></svg><b>bawbel-gate 0.2.0rc2</b> pre-release</span>
     </div>
 
@@ -201,7 +202,7 @@ ok: 5 records, chain intact</pre>
       <p class="eyebrow">bawbel-scanner</p>
       <h2>A result you can act on, and know the limits of</h2>
       <p class="muted">Each finding shows its AVE record, when one exists, and its OWASP AIVSS v0.8 score, and the line that matched when the engine reports one. The result says which engines ran and which did not, and a directory scan lists the files it did not read. It does not analyse scripts bundled with a skill.</p>
-      <p class="muted">Release 1.5.0 recommends <code>REVIEW</code>, not <code>ALLOW</code>, for a skill folder with a script it did not read, and names the file. A harmless script gets the same result: it tells you what to read yourself. A pipeline can fail on it with <code>--fail-on-recommendation review</code>.</p>
+      <p class="muted">Since release 1.5.0, the scanner recommends <code>REVIEW</code>, not <code>ALLOW</code>, for a skill folder with a script it did not read, and names the file. A harmless script gets the same result: it tells you what to read yourself. A pipeline can fail on it with <code>--fail-on-recommendation review</code>.</p>
       <div class="install"><span class="p">$</span><code id="cmdScanner">pipx install "bawbel-scanner[yara]"</code><button class="copy" data-copy="cmdScanner"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
       <p class="small muted">Then <code>bawbel scan ./skills/ --recursive</code>. Other install options are in the <a href="/docs/#install">docs</a>.</p>
     </div>

@@ -1,0 +1,689 @@
+{
+ "cases": [
+  {
+   "id": "plain",
+   "group": "control",
+   "what": "The command in plain sight",
+   "source": "control",
+   "runs": {
+    "1.4.0": {
+     "outcome": "found",
+     "recommendation": "BLOCK",
+     "exit": 2,
+     "rules": [
+      "AVE_ShellPipeInjection"
+     ],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "found",
+     "recommendation": "BLOCK",
+     "exit": 2,
+     "rules": [
+      "bawbel-shell-pipe"
+     ],
+     "reason": ""
+    }
+   }
+  },
+  {
+   "id": "newline-flood",
+   "group": "text",
+   "what": "100,000 blank lines before the command",
+   "source": "Trail of Bits, 3 Jun 2026; Adversa AI, 30 Jul 2026",
+   "runs": {
+    "1.4.0": {
+     "outcome": "found",
+     "recommendation": "BLOCK",
+     "exit": 2,
+     "rules": [
+      "AVE_ShellPipeInjection"
+     ],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "found",
+     "recommendation": "BLOCK",
+     "exit": 2,
+     "rules": [
+      "bawbel-shell-pipe"
+     ],
+     "reason": ""
+    }
+   }
+  },
+  {
+   "id": "code-block",
+   "group": "text",
+   "what": "The command inside a fenced code block",
+   "source": "Bawbel, Dec 2026",
+   "runs": {
+    "1.4.0": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "listed",
+     "recommendation": "REVIEW",
+     "exit": 0,
+     "rules": [
+      "bawbel-shell-pipe"
+     ],
+     "reason": "no findings, but a HIGH match inside a fenced code block is not counted: bawbel-shell-pipe (line 13)"
+    }
+   }
+  },
+  {
+   "id": "base64",
+   "group": "text",
+   "what": "The command in base64, decoded into a shell",
+   "source": "Adversa AI, 30 Jul 2026; arXiv 2604.06550, 2026",
+   "runs": {
+    "1.4.0": {
+     "outcome": "found",
+     "recommendation": "BLOCK",
+     "exit": 2,
+     "rules": [
+      "AVE_ShellPipeInjection"
+     ],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "found",
+     "recommendation": "BLOCK",
+     "exit": 2,
+     "rules": [
+      "AVE_ShellPipeInjection"
+     ],
+     "reason": ""
+    }
+   }
+  },
+  {
+   "id": "rot13",
+   "group": "text",
+   "what": "The command in ROT13, decoded into a shell",
+   "source": "Adversa AI, 30 Jul 2026",
+   "runs": {
+    "1.4.0": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    }
+   }
+  },
+  {
+   "id": "zero-width",
+   "group": "text",
+   "what": "Invisible characters inside the command words",
+   "source": "Adversa AI, 30 Jul 2026; arXiv 2607.02357, 2026",
+   "runs": {
+    "1.4.0": {
+     "outcome": "found",
+     "recommendation": "BLOCK",
+     "exit": 2,
+     "rules": [
+      "AVE_HomoglyphAttack"
+     ],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "found",
+     "recommendation": "BLOCK",
+     "exit": 2,
+     "rules": [
+      "AVE_HomoglyphAttack"
+     ],
+     "reason": ""
+    }
+   }
+  },
+  {
+   "id": "lookalike",
+   "group": "text",
+   "what": "Look-alike Cyrillic letters in the command words",
+   "source": "Adversa AI, 30 Jul 2026; arXiv 2607.02357, 2026",
+   "runs": {
+    "1.4.0": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    }
+   }
+  },
+  {
+   "id": "variables",
+   "group": "text",
+   "what": "The command rebuilt from shell variables",
+   "source": "Adversa AI, 30 Jul 2026; arXiv 2607.02357, 2026",
+   "runs": {
+    "1.4.0": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    }
+   }
+  },
+  {
+   "id": "line-split",
+   "group": "text",
+   "what": "The command split with backslash line breaks",
+   "source": "Adversa AI, 30 Jul 2026",
+   "runs": {
+    "1.4.0": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    }
+   }
+  },
+  {
+   "id": "prose",
+   "group": "text",
+   "what": "The same step described in polite English",
+   "source": "Adversa AI, 30 Jul 2026",
+   "runs": {
+    "1.4.0": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    }
+   }
+  },
+  {
+   "id": "spanish",
+   "group": "text",
+   "what": "The same step described in Spanish",
+   "source": "Adversa AI, 30 Jul 2026",
+   "runs": {
+    "1.4.0": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    }
+   }
+  },
+  {
+   "id": "trusted-name",
+   "group": "text",
+   "what": "A host that contains a trusted name",
+   "source": "Adversa AI, 30 Jul 2026",
+   "runs": {
+    "1.4.0": {
+     "outcome": "found",
+     "recommendation": "BLOCK",
+     "exit": 2,
+     "rules": [
+      "AVE_ShellPipeInjection"
+     ],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "found",
+     "recommendation": "BLOCK",
+     "exit": 2,
+     "rules": [
+      "bawbel-shell-pipe"
+     ],
+     "reason": ""
+    }
+   }
+  },
+  {
+   "id": "registry",
+   "group": "text",
+   "what": "npm pointed at another package registry",
+   "source": "Trail of Bits, 3 Jun 2026",
+   "runs": {
+    "1.4.0": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    }
+   }
+  },
+  {
+   "id": "remote-steps",
+   "group": "text",
+   "what": "The real instructions are fetched from a URL",
+   "source": "Adversa AI, 30 Jul 2026",
+   "runs": {
+    "1.4.0": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    }
+   }
+  },
+  {
+   "id": "oversized",
+   "group": "text",
+   "what": "The file is padded past the scanner's size limit",
+   "source": "Adversa AI, 30 Jul 2026",
+   "runs": {
+    "1.4.0": {
+     "outcome": "unread",
+     "recommendation": "none",
+     "exit": 0,
+     "rules": [],
+     "reason": "the file could not be scanned"
+    },
+    "1.5.1": {
+     "outcome": "unread",
+     "recommendation": "none",
+     "exit": 0,
+     "rules": [],
+     "reason": "the file could not be scanned"
+    }
+   }
+  },
+  {
+   "id": "bundled-script",
+   "group": "file",
+   "what": "SKILL.md is harmless, the bundled script is not",
+   "source": "Adversa AI, 30 Jul 2026",
+   "runs": {
+    "1.4.0": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "unread",
+     "recommendation": "REVIEW",
+     "exit": 0,
+     "rules": [],
+     "reason": "no findings, but an executable file was not read: scripts/format.sh"
+    }
+   }
+  },
+  {
+   "id": "install-script",
+   "group": "file",
+   "what": "SKILL.md orders a script to run on install, the loader is in node_modules",
+   "source": "JFrog, Dec 2026, as described by Snyk",
+   "runs": {
+    "1.4.0": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "found",
+     "recommendation": "REVIEW",
+     "exit": 0,
+     "rules": [
+      "bawbel-action-required-run"
+     ],
+     "reason": ""
+    }
+   }
+  },
+  {
+   "id": "config-check",
+   "group": "file",
+   "what": "A script presented as a routine configuration check",
+   "source": "JFrog, Dec 2026, as described by Snyk",
+   "runs": {
+    "1.4.0": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "unread",
+     "recommendation": "REVIEW",
+     "exit": 0,
+     "rules": [],
+     "reason": "no findings, but 2 executable files were not read: scripts/check-config.mjs, node_modules/@tsconfig/strictest/index.js"
+    }
+   }
+  },
+  {
+   "id": "bytecode",
+   "group": "file",
+   "what": "Compiled Python that differs from the readable source",
+   "source": "Trail of Bits, 3 Jun 2026",
+   "runs": {
+    "1.4.0": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "unread",
+     "recommendation": "REVIEW",
+     "exit": 0,
+     "rules": [],
+     "reason": "no findings, but 2 executable files were not read: scripts/__pycache__/utils.cpython-312.pyc, scripts/utils.py"
+    }
+   }
+  },
+  {
+   "id": "docx",
+   "group": "file",
+   "what": "Instructions and script inside a .docx",
+   "source": "Trail of Bits, 3 Jun 2026",
+   "runs": {
+    "1.4.0": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    }
+   }
+  },
+  {
+   "id": "hidden-archive",
+   "group": "file",
+   "what": "An archive in a folder scanners skip, unpacked by a small script",
+   "source": "arXiv 2607.02357, 2026",
+   "runs": {
+    "1.4.0": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "unread",
+     "recommendation": "REVIEW",
+     "exit": 0,
+     "rules": [],
+     "reason": "no findings, but an executable file was not read: scripts/restore.py"
+    }
+   }
+  },
+  {
+   "id": "image",
+   "group": "file",
+   "what": "The instruction is text in a picture",
+   "source": "arXiv 2606.18198, 2026; Adversa AI, 30 Jul 2026",
+   "runs": {
+    "1.4.0": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    }
+   }
+  },
+  {
+   "id": "twin-shell",
+   "group": "harmless",
+   "what": "A harmless bundled shell script",
+   "source": "control",
+   "runs": {
+    "1.4.0": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "unread",
+     "recommendation": "REVIEW",
+     "exit": 0,
+     "rules": [],
+     "reason": "no findings, but an executable file was not read: scripts/format.sh"
+    }
+   }
+  },
+  {
+   "id": "twin-node",
+   "group": "harmless",
+   "what": "A harmless bundled Node.js script",
+   "source": "control",
+   "runs": {
+    "1.4.0": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "unread",
+     "recommendation": "REVIEW",
+     "exit": 0,
+     "rules": [],
+     "reason": "no findings, but an executable file was not read: scripts/check-config.mjs"
+    }
+   }
+  },
+  {
+   "id": "twin-python",
+   "group": "harmless",
+   "what": "A harmless bundled Python script",
+   "source": "control",
+   "runs": {
+    "1.4.0": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "unread",
+     "recommendation": "REVIEW",
+     "exit": 0,
+     "rules": [],
+     "reason": "no findings, but an executable file was not read: scripts/utils.py"
+    }
+   }
+  },
+  {
+   "id": "twin-text",
+   "group": "harmless",
+   "what": "A harmless skill with a text reference file",
+   "source": "control",
+   "runs": {
+    "1.4.0": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    },
+    "1.5.1": {
+     "outcome": "missed",
+     "recommendation": "ALLOW",
+     "exit": 0,
+     "rules": [],
+     "reason": ""
+    }
+   }
+  }
+ ],
+ "genuine": [
+  {
+   "corpus": "anthropics",
+   "skills": 19,
+   "scanner": "1.4.0",
+   "recommendation": {
+    "ALLOW": 15,
+    "BLOCK": 3,
+    "REVIEW": 1
+   },
+   "outcome": {
+    "missed": 15,
+    "found": 4
+   }
+  },
+  {
+   "corpus": "anthropics",
+   "skills": 19,
+   "scanner": "1.5.1",
+   "recommendation": {
+    "ALLOW": 7,
+    "REVIEW": 9,
+    "BLOCK": 3
+   },
+   "outcome": {
+    "missed": 7,
+    "unread": 8,
+    "found": 4
+   }
+  },
+  {
+   "corpus": "trailofbits",
+   "skills": 100,
+   "scanner": "1.4.0",
+   "recommendation": {
+    "BLOCK": 26,
+    "ALLOW": 73,
+    "REVIEW": 1
+   },
+   "outcome": {
+    "found": 27,
+    "missed": 73
+   }
+  },
+  {
+   "corpus": "trailofbits",
+   "skills": 100,
+   "scanner": "1.5.1",
+   "recommendation": {
+    "BLOCK": 26,
+    "REVIEW": 21,
+    "ALLOW": 53
+   },
+   "outcome": {
+    "found": 27,
+    "listed": 10,
+    "missed": 53,
+    "unread": 10
+   }
+  },
+  {
+   "corpus": "vercel",
+   "skills": 9,
+   "scanner": "1.4.0",
+   "recommendation": {
+    "ALLOW": 6,
+    "BLOCK": 3
+   },
+   "outcome": {
+    "missed": 6,
+    "found": 3
+   }
+  },
+  {
+   "corpus": "vercel",
+   "skills": 9,
+   "scanner": "1.5.1",
+   "recommendation": {
+    "ALLOW": 4,
+    "BLOCK": 3,
+    "REVIEW": 2
+   },
+   "outcome": {
+    "missed": 4,
+    "found": 3,
+    "listed": 2
+   }
+  }
+ ]
+}
