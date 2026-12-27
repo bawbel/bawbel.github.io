@@ -234,3 +234,12 @@ h2:hover .anchor,.anchor:focus-visible{opacity:1}
 .site-foot nav{display:flex;flex-wrap:wrap;gap:1.2rem}
 @media (max-width:24em){h1{font-size:1.9rem}.site-head .wrap{gap:.6rem;padding-left:1rem;padding-right:1rem}.brand{font-size:1.05rem}.menu-btn{padding:.3rem .5rem}.theme-btn{margin-left:0}}
 @media (max-width:16em){h1{font-size:1.6rem}.menu-btn .i{display:none}.brand img{display:none}.stats-bar{grid-template-columns:minmax(0,1fr)}}
+
+/* blog */
+.post{padding-top:4rem;padding-bottom:4rem}
+.post h1{font-size:clamp(1.9rem,4.2vw,2.9rem)}
+.post h2{font-size:1.55rem;margin-top:2.6rem;scroll-margin-top:84px}
+.post h3{margin-top:1.6rem}
+.post .eyebrow a{color:inherit;text-decoration:none}
+.post-link a{text-decoration:none}
+.post-link a:hover{text-decoration:underline}

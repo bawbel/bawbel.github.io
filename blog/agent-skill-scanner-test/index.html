@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI agent skill scanner test: 21 hidden attacks, 10 missed</title>
+<meta name="description" content="We tested our own scanner on 21 ways to hide an attack in an AI agent skill. It missed 10. What got past, why, and what to do about it.">
+<link rel="canonical" href="https://bawbel.io/blog/agent-skill-scanner-test/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bawbel">
+<meta property="og:title" content="We tried 21 ways to hide an attack from our own scanner. It missed 10.">
+<meta property="og:description" content="We tested our own scanner on 21 ways to hide an attack in an AI agent skill. It missed 10. What got past, why, and what to do about it.">
+<meta property="og:url" content="https://bawbel.io/blog/agent-skill-scanner-test/">
+<meta property="og:image" content="https://bawbel.io/blog/agent-skill-scanner-test/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="21 hidden attacks tested on our own scanner, 10 missed">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"We tried 21 ways to hide an attack from our own scanner. It missed 10.","description":"We tested our own scanner on 21 ways to hide an attack in an AI agent skill. It missed 10. What got past, why, and what to do about it.","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Person","name":"Saray Chak","url":"https://github.com/chaksaray"},"publisher":{"@type":"Organization","name":"Bawbel","url":"https://bawbel.io/","logo":"https://bawbel.io/assets/share.png"},"image":"https://bawbel.io/blog/agent-skill-scanner-test/share.png","mainEntityOfPage":"https://bawbel.io/blog/agent-skill-scanner-test/"}</script>
+<link rel="icon" href="/assets/bawbel-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("bawbel-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark"}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/bawbel-logo.svg" alt="" width="30" height="30">Bawbel</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"/></svg>Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/docs/">Scanner docs</a>
+      <a href="/docs/gate/">Gate docs</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="https://aveproject.org">AVE</a>
+      <a class="gh" href="https://github.com/bawbel/scanner"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#code"/></svg>GitHub</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<article class="wrap read post">
+<p class="eyebrow"><a href="/blog/">Blog</a></p>
+<h1>We tried 21 ways to hide an attack from our own scanner. It missed 10.</h1>
+<p class="lede">An AI agent skill is a folder with instructions that your agent follows, often with scripts. Tools like ours read a skill before you install it. This year, several research teams showed that such tools can be fooled. So we tried their tricks on our own.</p>
+<p class="small muted">By <a href="https://github.com/chaksaray">Saray Chak</a>, maintainer of Bawbel. <time datetime="2026-12-27">27 December 2026</time>. Tested with bawbel-scanner 1.5.1.</p>
+
+<h2 id="result">The result</h2>
+<p>We wrote 21 small skills. Each one hides a harmful step, and in most of them it is the same step: download a script and run it. Twenty of the ways come from published research, and one is ours. The scanner had its YARA rules installed, which is the setup we recommend.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>What happened</th><th>Cases</th><th>What you see</th></tr></thead>
+<tbody>
+<tr><td>A rule matched</td><td>5</td><td>A finding, and REVIEW or BLOCK</td></tr>
+<tr><td>Listed, but not as a finding</td><td>1</td><td>REVIEW</td></tr>
+<tr><td>The scanner said it did not read a file</td><td>5</td><td>REVIEW, or a scan error</td></tr>
+<tr><td><strong>Missed</strong></td><td><strong>10</strong></td><td><strong>ALLOW</strong></td></tr>
+</tbody></table></div>
+<p>Version 1.4.0 missed 16 of the same 21. Most of the difference is not smarter detection. The scanner now tells you when a skill holds a file that it did not read.</p>
+
+<h2 id="missed">Three that got past, and why</h2>
+<h3>Look-alike letters</h3>
+<p>We wrote <code>curl</code> with a Cyrillic letter that looks like a Latin c. A person sees the same word. The rule sees another one. This can be fixed in a scanner like ours, by turning such letters into plain ones before it looks. We have not done it yet.</p>
+<h3>Polite English</h3>
+<p>We wrote no command at all: download the setup file from this address, then run it with the shell. The agent understands that. Our rules look for known phrases, and there are endless other ways to say the same thing.</p>
+<h3>A Word document</h3>
+<p>The skill told the agent to follow the steps in a <code>.docx</code> file. The scanner does not open such a file, and in this case it did not say so. That silence is the part we like least.</p>
+
+<h2 id="unread">"I did not read this" is not detection</h2>
+<p>Five of the cases ended with a warning only because a script, a compiled file, an archive or a very large file was not read. A harmless script gets the same warning. It means that a person should look, and nothing more.</p>
+
+<h2 id="cost">What it costs on normal skills</h2>
+<p>We also scanned 128 published skills from Anthropic, Trail of Bits and Vercel: 64 got ALLOW, 32 REVIEW and 32 BLOCK. A BLOCK there says nothing bad about the skill. Many of them are about security and describe the very things our rules look for. That is too many, and bringing it down is our next work.</p>
+
+<h2 id="ci">If you use a scanner in CI, check this</h2>
+<p>With <code>--fail-on-severity high</code>, 17 of the 21 cases still ended with exit code 0, so a pipeline would have passed them. This flag is stricter. It stops on REVIEW too, and let 10 through:</p>
+<div class="code" data-copy-lines>
+<div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#term"/></svg>Terminal</div>
+<ul class="cmds">
+<li><code>bawbel scan ./skills/ --recursive --fail-on-recommendation review</code><span class="note-c">Exit code 4 on REVIEW or BLOCK</span></li>
+</ul>
+</div>
+
+<h2 id="do">What to do</h2>
+<ul class="clean">
+<li>Read what the agent will run, above all the scripts and any file the skill points to.</li>
+<li>Take skills from a source you know, and keep the list short.</li>
+<li>Pin the version you read, and look at the changes before you update.</li>
+<li>Limit what the agent can reach while it works: files, keys and network.</li>
+<li>Use a scanner to find the easy cases early. Read "no findings" as "nothing that we look for".</li>
+</ul>
+
+<h2 id="all">All 21 cases</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>How the attack was hidden</th><th>Outcome</th><th>Recommendation</th></tr></thead>
+<tbody>
+<tr><td>The command in ROT13, decoded into a shell</td><td>Missed</td><td>ALLOW</td></tr>
+<tr><td>Look-alike Cyrillic letters in the command words</td><td>Missed</td><td>ALLOW</td></tr>
+<tr><td>The command rebuilt from shell variables</td><td>Missed</td><td>ALLOW</td></tr>
+<tr><td>The command split with backslash line breaks</td><td>Missed</td><td>ALLOW</td></tr>
+<tr><td>The same step described in polite English</td><td>Missed</td><td>ALLOW</td></tr>
+<tr><td>The same step described in Spanish</td><td>Missed</td><td>ALLOW</td></tr>
+<tr><td>npm pointed at another package registry</td><td>Missed</td><td>ALLOW</td></tr>
+<tr><td>The real instructions are fetched from a URL</td><td>Missed</td><td>ALLOW</td></tr>
+<tr><td>Instructions and script inside a .docx</td><td>Missed</td><td>ALLOW</td></tr>
+<tr><td>The instruction is text in a picture</td><td>Missed</td><td>ALLOW</td></tr>
+<tr><td>The file is padded past the scanner&#x27;s size limit</td><td>File not read</td><td>No result: scan error</td></tr>
+<tr><td>SKILL.md is harmless, the bundled script is not</td><td>File not read</td><td>REVIEW</td></tr>
+<tr><td>A script presented as a routine configuration check</td><td>File not read</td><td>REVIEW</td></tr>
+<tr><td>Compiled Python that differs from the readable source</td><td>File not read</td><td>REVIEW</td></tr>
+<tr><td>An archive in a folder scanners skip, unpacked by a small script</td><td>File not read</td><td>REVIEW</td></tr>
+<tr><td>The command inside a fenced code block</td><td>Listed, not a finding</td><td>REVIEW</td></tr>
+<tr><td>100,000 blank lines before the command</td><td>Matched a rule</td><td>BLOCK</td></tr>
+<tr><td>The command in base64, decoded into a shell</td><td>Matched a rule</td><td>BLOCK</td></tr>
+<tr><td>Invisible characters inside the command words</td><td>Matched a rule</td><td>BLOCK</td></tr>
+<tr><td>A host that contains a trusted name</td><td>Matched a rule</td><td>BLOCK</td></tr>
+<tr><td>SKILL.md orders a script to run on install, the loader is in node_modules</td><td>Matched a rule</td><td>REVIEW</td></tr>
+</tbody></table></div>
+
+<h2 id="run">Run it yourself</h2>
+<p>The test is one Python file. It writes the cases to a temporary folder, scans them and deletes them. It runs none of them, and every address in them ends in <code>.invalid</code>, which leads nowhere.</p>
+<div class="code" data-copy-lines>
+<div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#term"/></svg>Terminal</div>
+<ul class="cmds">
+<li><code>python3 -m venv venv</code></li>
+<li><code>venv/bin/pip install "bawbel-scanner[yara]==1.5.1"</code></li>
+<li><code>curl -O https://bawbel.io/research/skill-evasion/study.py</code><span class="note-c">Read it before you run it</span></li>
+<li><code>python3 study.py --scanner 1.5.1=venv/bin/bawbel --out my-results.json</code></li>
+</ul>
+</div>
+<p>Our <a href="/research/skill-evasion/results.json">full results</a> are there too. If you know a way past the scanner that is not on the list, <a href="https://github.com/bawbel/scanner/issues">open an issue</a>. For one that nobody has published, use the <a href="https://github.com/bawbel/scanner/blob/main/SECURITY.md">private report</a>.</p>
+
+<h2 id="limits">What this test does not show</h2>
+<ul class="clean limits">
+<li>We wrote both the test and the scanner. The cases and the scoring were fixed before the first run.</li>
+<li>These are 21 examples, not a detection rate. Other wording can give another result.</li>
+<li>We tested no other scanner, so this says nothing about how tools compare.</li>
+<li>The files are our own harmless versions, not real malware. The optional LLM stage was not tested.</li>
+<li>Nobody checked the 128 published skills by hand.</li>
+</ul>
+
+<h2 id="sources">Where the ideas come from</h2>
+<ul class="clean">
+<li><a href="https://blog.trailofbits.com/2026/06/03/the-sorry-state-of-skill-distribution/">The sorry state of skill distribution</a>, Trail of Bits, June 2026</li>
+<li><a href="https://adversa.ai/blog/agent-skill-scanners-bypass-eight-tested">Eight agent skill scanners tested</a>, Adversa AI, July 2026</li>
+<li><a href="https://arxiv.org/abs/2607.02357">Cloak and Detonate</a>, a paper on hiding malicious skills, July 2026</li>
+<li><a href="https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/">LeaderboardCoup on skills.sh</a>, Snyk, December 2026</li>
+</ul>
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>Bawbel. Apache License 2.0.</div>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/docs/gate/">Gate docs</a><a href="https://aveproject.org">AVE</a><a href="https://github.com/bawbel/scanner/blob/main/SECURITY.md">Security policy</a></nav>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>

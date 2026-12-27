@@ -31,6 +31,7 @@
     <nav class="nav" id="nav" aria-label="Main">
       <a href="/docs/" aria-current="page">Scanner docs</a>
       <a href="/docs/gate/">Gate docs</a>
+      <a href="/blog/">Blog</a>
       <a href="https://aveproject.org">AVE</a>
       <a class="gh" href="https://github.com/bawbel/scanner"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#code"/></svg>GitHub</a>
     </nav>
@@ -66,7 +67,7 @@
 </aside>
 
 <article>
-<p class="eyebrow">bawbel-scanner 1.5.0</p>
+<p class="eyebrow">bawbel-scanner 1.5.1</p>
 <h1>Scanner documentation</h1>
 <p class="lede">bawbel-scanner reads agent skill files, MCP server-cards and manifests, and reports what they would instruct an agent to do. It never starts an MCP server. Each finding has an OWASP AIVSS v0.8 score and, when one exists, an <a href="https://aveproject.org">AVE</a> record.</p>
 
@@ -102,10 +103,10 @@
 <div class="code" data-copy-lines>
 <div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#term"/></svg>Terminal</div>
 <ul class="cmds">
-<li><code>docker run --rm --network none -v "$PWD:/scan:ro" bawbel/scanner:1.5.0-full scan /scan --recursive</code><span class="note-c">Pattern engine and YARA rules</span></li>
+<li><code>docker run --rm --network none -v "$PWD:/scan:ro" bawbel/scanner:1.5.1-full scan /scan --recursive</code><span class="note-c">Pattern engine and YARA rules</span></li>
 </ul>
 </div>
-<p>The tag <code>1.5.0</code> has the Pattern engine only. In a pipeline, name a version, not <code>latest</code>. The container runs as user 1000, so that user must be able to read the files.</p>
+<p>The tag <code>1.5.1</code> has the Pattern engine only. In a pipeline, name a version, not <code>latest</code>. The container runs as user 1000, so that user must be able to read the files.</p>
 <p>To check where a release came from, see <a href="https://github.com/bawbel/scanner/blob/main/docs/VERIFYING-RELEASES.md">Verifying releases</a>.</p>
 
 <h2 id="first-scan">First scan</h2>
@@ -273,7 +274,7 @@ jobs:
           path: ./skills/
           fail-on-severity: high
           format: sarif
-          version: "1.5.0"
+          version: "1.5.1"
           extras: yara
       - name: Upload to GitHub code scanning
         if: always() &amp;&amp; steps.bawbel.outputs.sarif-file != ''
@@ -292,7 +293,7 @@ jobs:
         name: bawbel scan
         entry: python -m scanner.bawbel_pre_commit --fail-on-severity high
         language: python
-        additional_dependencies: ["bawbel-scanner==1.5.0"]
+        additional_dependencies: ["bawbel-scanner==1.5.1"]
         files: \.(md|markdown|json|ya?ml|toml|txt)$</pre>
 </div>
 
