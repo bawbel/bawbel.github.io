@@ -243,3 +243,6 @@ h2:hover .anchor,.anchor:focus-visible{opacity:1}
 .post .eyebrow a{color:inherit;text-decoration:none}
 .post-link a{text-decoration:none}
 .post-link a:hover{text-decoration:underline}
+.post .demo{margin:1.8rem 0 2.2rem}
+.post .demo img{display:block;width:100%;height:auto;border-radius:12px}
+.post .demo figcaption{margin-top:.6rem;font-size:.9rem;color:var(--ink-2)}
