@@ -25,7 +25,7 @@ and to control what an agent can call at runtime. Apache 2.0.
 | [bawbel/scanner](https://github.com/bawbel/scanner) | Checks skill files, MCP server-cards and manifests before you connect them. Never starts an MCP server. |
 | [bawbel/gate](https://github.com/bawbel/gate) | Runtime enforcement for MCP agents: capability manifests, session taint and a hash-chained audit log. Pre-release. |
 | [bawbel/integrations](https://github.com/bawbel/integrations) | GitHub Action, VS Code extension, and pre-commit hooks. |
-| [AVE](https://aveproject.org) | The open classification of agent attack behavior that every finding maps to. Governed as its own project. |
+| [AVE](https://aveproject.org) | The open classification of agent attack behavior that every finding maps to. It was started by the founder of Bawbel, who [still maintains it](https://github.com/aveproject/ave/blob/main/GOVERNANCE.md). It has its own repository and rules, and any tool can use it. |
 
 ---
 
