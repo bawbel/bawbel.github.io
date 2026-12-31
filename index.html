@@ -113,14 +113,15 @@
             </div>
             <div>
               <ol class="chain" aria-label="The audit log of this session">
-                <li data-at="7">session start<code>6d46fe</code></li>
-                <li data-at="7" style="transition-delay:.12s">allow<code>e9b253</code></li>
-                <li data-at="7" style="transition-delay:.24s">allow<code>1d4aff</code></li>
-                <li class="deny" data-at="7" style="transition-delay:.36s">deny<code>452f53</code></li>
-                <li data-at="7" style="transition-delay:.48s">session end<code>22ebd1</code></li>
+                <li data-at="7">session start<code>8e2ba3</code></li>
+                <li data-at="7" style="transition-delay:.12s">allow<code>4a87d1</code></li>
+                <li data-at="7" style="transition-delay:.24s">allow<code>a44bc9</code></li>
+                <li class="deny" data-at="7" style="transition-delay:.36s">deny<code>8aa3d5</code></li>
+                <li data-at="7" style="transition-delay:.48s">session end<code>cb00f9</code></li>
               </ol>
               <pre class="chain-ok" data-at="8"><span>$ bawbel-gate audit verify gate.audit.jsonl</span>
-ok: 5 records, chain intact</pre>
+ok: 5 records, chain intact
+chain verified: gate.audit.jsonl</pre>
             </div>
           </div>
           <ul class="also">
@@ -132,7 +133,7 @@ ok: 5 records, chain intact</pre>
         </div>
       </div>
     </div>
-    <p class="small muted">Both runs are recorded results from bawbel-scanner 1.5.1 and bawbel-gate 0.2.0rc2, on harmless test files and stub servers. The framework references are from the AVE records of the findings, and are not a statement of compliance. The third call needed a person's approval, and with an MCP client today that ends as a denial.</p>
+    <p class="small muted">Both runs are recorded results from bawbel-scanner 1.5.1 and bawbel-gate 0.2.0, on harmless test files and stub servers. The framework references are from the AVE records of the findings, and are not a statement of compliance. The third call needed a person's approval. Under an MCP client nobody can answer, so the gate denied it at once with the reason <code>approval_unavailable</code>.</p>
 
     <ul class="readers">
       <li><h2>Developers</h2><p>Check a skill or an MCP server before you add it to your agent. One command, no account.</p><a href="#start">Scan a skill folder</a></li>
@@ -145,7 +146,7 @@ ok: 5 records, chain intact</pre>
     <p class="small muted">Most scanner findings carry an identifier from AVE, an open classification of agent attack behavior. AVE records are mapped to OWASP MCP Top 10, OWASP Top 10 for Agentic Applications, MITRE ATLAS and NIST AI RMF. <a href="#frameworks">See the coverage</a></p>
     <div class="status">
       <span class="pill"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"/></svg><b>bawbel-scanner 1.5.1</b> stable</span>
-      <span class="pill pre"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#clock"/></svg><b>bawbel-gate 0.2.0rc2</b> pre-release</span>
+      <span class="pill pre"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#clock"/></svg><b>bawbel-gate 0.2.0</b> pre-release</span>
     </div>
 
 <div class="stats-bar">
@@ -244,10 +245,10 @@ Engines:         2 of 6 ran. Not run: semgrep (not_installed),
       <ol class="steps">
         <li><h3>Capability manifest</h3><p class="muted">The call needs a grant for that tool, and its arguments must meet the grant's conditions. No grant, a failed condition or an argument guard hit is a deny.</p></li>
         <li><h3>Session taint</h3><p class="muted">What the session has already seen can lower the effect, from allow to approve to deny. Nothing raises it.</p></li>
-        <li><h3>The rule of two</h3><p class="muted">Private data, untrusted content and an outbound tool in one session force at least an approval. No manifest field, flag or variable turns this off.</p></li>
+        <li><h3>The rule of two</h3><p class="muted">Private data, untrusted content and an outbound tool in one session force at least an approval. No manifest field, flag or variable turns this off. Under an MCP client nobody can answer, so the gate denies the call at once.</p></li>
       </ol>
       <p class="small muted">Start in learning mode to record what the agent calls, draft manifests from it, review them, then enforce. Interfaces may change before 1.0.</p>
-      <div class="install"><span class="p">$</span><code id="cmdGate">pipx install bawbel-gate==0.2.0rc2</code><button class="copy" data-copy="cmdGate"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
+      <div class="install"><span class="p">$</span><code id="cmdGate">pipx install bawbel-gate==0.2.0</code><button class="copy" data-copy="cmdGate"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"/></svg><span>Copy</span></button></div>
     </div>
     <div>
 <div class="code">

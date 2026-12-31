@@ -67,7 +67,7 @@
 </aside>
 
 <article>
-<p class="eyebrow">bawbel-gate 0.2.0rc2, pre-release</p>
+<p class="eyebrow">bawbel-gate 0.2.0, pre-release</p>
 <h1>Gate documentation</h1>
 <p class="lede">bawbel-gate is a stdio MCP server that sits between your MCP client and your MCP servers. It decides each tool call from structured JSON-RPC, never from the model's prompts or replies, and writes every decision to a hash-chained audit log.</p>
 <div class="note"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#info"/></svg><p>Pre-release. The enforcement core, integrity pinning, learning mode and the embedded console are implemented. Interfaces may change between minor versions before 1.0. Read <a href="#limits">Known limits</a> before you rely on it.</p></div>
@@ -77,7 +77,7 @@
 <ol class="steps">
 <li><h3>Capability manifest</h3><p class="muted">The tool needs a grant, and the arguments must meet its conditions and argument guards (an outbound secret scan and a byte cap). No grant, a failed condition or a guard hit is a deny, never a fallthrough to the next grant.</p></li>
 <li><h3>Session taint</h3><p class="muted">Taint rules can lower the effect, from <code>allow</code> to <code>approve</code> to <code>deny</code>. Nothing raises it, so the manifest's grants are a ceiling.</p></li>
-<li><h3>The rule of two</h3><p class="muted">A session that has touched private data and read untrusted content needs a person's approval before an outbound tool runs. No manifest field, environment variable or flag disables this step.</p></li>
+<li><h3>The rule of two</h3><p class="muted">A session that has touched private data and read untrusted content needs a person's approval before an outbound tool runs. No manifest field, environment variable or flag disables this step. Under an MCP client nobody can answer the prompt, so the gate denies the call at once with the reason <code>approval_unavailable</code>.</p></li>
 </ol>
 <p>Upstream tools reach the client as <code>{server}__{tool}</code>. A deny returns JSON-RPC error <code>-32031</code> with one reason in <code>data.reason</code>.</p>
 
@@ -85,9 +85,9 @@
 <div class="code" data-copy-lines>
 <div class="code-head"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#term"/></svg>Terminal: pick one</div>
 <ul class="cmds">
-<li><code>pipx install bawbel-gate==0.2.0rc2</code><span class="note-c">With pipx</span></li>
-<li><code>uv tool install bawbel-gate==0.2.0rc2</code><span class="note-c">Or with uv</span></li>
-<li><code>pip install bawbel-gate==0.2.0rc2</code><span class="note-c">Or with pip, inside a virtualenv</span></li>
+<li><code>pipx install bawbel-gate==0.2.0</code><span class="note-c">With pipx</span></li>
+<li><code>uv tool install bawbel-gate==0.2.0</code><span class="note-c">Or with uv</span></li>
+<li><code>pip install bawbel-gate==0.2.0</code><span class="note-c">Or with pip, inside a virtualenv</span></li>
 </ul>
 </div>
 <div class="code" data-copy-lines>
@@ -97,7 +97,7 @@
 </ul>
 </div>
 <p>Python 3.10 or later. Supported in CI on Linux (3.10 to 3.12), macOS and Windows (3.12). Your MCP client starts <code>bawbel-gate</code> by name, so it must be on the client's <code>PATH</code>: run <code>pipx ensurepath</code> if pipx says its directory is not.</p>
-<p>If pipx reports <code>File exists at ~/.local/bin/bawbel-gate</code>, an earlier <code>pip install --user</code> left a launcher there. Remove it, then run <code>pipx install --force bawbel-gate==0.2.0rc2</code>. To check where a release came from, see <a href="https://github.com/bawbel/gate/blob/main/docs/VERIFYING-RELEASES.md">Verifying releases</a>.</p>
+<p>If pipx reports <code>File exists at ~/.local/bin/bawbel-gate</code>, an earlier <code>pip install --user</code> left a launcher there. Remove it, then run <code>pipx install --force bawbel-gate==0.2.0</code>. To check where a release came from, see <a href="https://github.com/bawbel/gate/blob/main/docs/VERIFYING-RELEASES.md">Verifying releases</a>.</p>
 
 <h2 id="config">1. Write gate.yaml</h2>
 <div class="code" data-copy-all>
@@ -190,7 +190,7 @@ grants:
 <p>The second <code>lint</code> fails if a server that can send data out has any <code>allow</code> grant. <code>verify</code> pins the server's tool schema; at each session start the gate re-hashes it, and a server whose schema changed is suspended and its calls denied with <code>drift:suspended</code> until you review and accept. <code>harden</code> prints the diff of an AVE record's mitigation stanza and writes only with <code>--write</code>.</p>
 
 <h2 id="enforce">6. Enforce</h2>
-<p>Remove <code>--learn</code> from the client entry. A call that needs approval is shown to a person on the configured channel; no answer before the timeout is a deny. Under an MCP client the terminal channel cannot read an answer and resolves to a deny (<code>approval_denied</code>).</p>
+<p>Remove <code>--learn</code> from the client entry. A call that needs approval is shown to a person on the configured channel; no answer before the timeout is a deny. The terminal channel asks only when standard input is a terminal. Under an MCP client standard input is the client's message stream, so the gate asks nobody and denies the call at once with the reason <code>approval_unavailable</code>. Expect a denial where you expected a prompt.</p>
 
 <h2 id="audit">7. Audit and operate</h2>
 <div class="code" data-copy-lines>
@@ -231,6 +231,7 @@ grants:
 <tr><td><code>guard:byte_cap</code></td><td>An argument exceeded the outbound byte cap</td></tr>
 <tr><td><code>approval_denied</code></td><td>The approval was denied</td></tr>
 <tr><td><code>approval_timeout</code></td><td>No answer within <code>approval.timeout_seconds</code></td></tr>
+<tr><td><code>approval_unavailable</code></td><td>The call needs approval and standard input is not a terminal, as under an MCP client. Nobody was asked</td></tr>
 <tr><td><code>drift:suspended</code></td><td>The server is suspended: its tool schema changed, or it refused the handshake</td></tr>
 <tr><td><code>upstream_unavailable</code></td><td>The server failed, for example it exited or wrote output the gate cannot read. The other servers keep working</td></tr>
 <tr><td><code>audit_unavailable</code></td><td>The audit record could not be written, so the call was not forwarded</td></tr>
