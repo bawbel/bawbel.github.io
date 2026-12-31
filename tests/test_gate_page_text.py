@@ -38,6 +38,8 @@ def read(path: Path) -> str:
 def mentions() -> list[tuple[str, int, str]]:
     found = []
     for path in site_files():
+        if "blog" in path.relative_to(ROOT).parts:
+            continue  # an article is dated: it keeps the version it was written with
         for number, line in enumerate(read(path).splitlines(), start=1):
             for match in VERSION_MENTION.finditer(line):
                 found.append((str(path.relative_to(ROOT)), number, match.group(1)))
