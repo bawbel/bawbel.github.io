@@ -131,3 +131,29 @@ def test_the_recorded_audit_log_is_consistent_with_its_verify_line():
     assert lines[1] == f"ok: {len(items)} records, chain intact"
     # audit verify prints a second line after the count.
     assert lines[2] == "chain verified: gate.audit.jsonl"
+
+
+def limits_text() -> str:
+    """The Known limits list of the gate page, as one string."""
+    return section(read(GATE_PAGE), "limits")
+
+
+def test_known_limits_say_that_the_first_line_after_a_timed_out_approval_is_lost():
+    assert "At a terminal, the first line typed after an approval has timed out is lost" in limits_text()
+
+
+def test_known_limits_explain_that_a_denied_approval_does_not_say_which_rule_asked():
+    limits = limits_text()
+    assert "not which rule asked for the approval" in limits
+    # The reasons a denied approval is recorded with, and what posture does with such a call.
+    for reason in ("approval_denied", "approval_timeout", "approval_unavailable"):
+        assert f"<code>{reason}</code>" in limits, reason
+    assert "no trifecta trip" in limits
+    assert "https://github.com/bawbel/gate/issues/158" in limits
+
+
+def test_the_pages_keep_the_pre_release_wording():
+    # The gate's own README for this release still says pre-release. Change this test on purpose
+    # when the gate drops the word.
+    assert f"bawbel-gate {GATE_VERSION}, pre-release" in read(GATE_PAGE)
+    assert f"<b>bawbel-gate {GATE_VERSION}</b> pre-release" in read(FRONT)
