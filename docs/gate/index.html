@@ -255,7 +255,9 @@ grants:
 <li><code>audit verify</code> accepts a gap in the record sequence, and a log cut short at its end verifies unless you keep its chain head elsewhere.</li>
 <li>A tool description that changes during a session is not re-checked; schemas are compared at session start.</li>
 <li><code>posture</code> shows 0 for approval timeouts and chain gaps whatever the log holds.</li>
+<li>When a call needs approval and the approval is refused, times out or cannot be asked, the call is denied. The audit record then names why it was denied (<code>approval_denied</code>, <code>approval_timeout</code> or <code>approval_unavailable</code>), not which rule asked for the approval. For example, a call that the rule of two sent to approval is recorded without the rule of two, so the log cannot say which rule stopped it, and <code>posture</code> counts no trifecta trip for it. Not fixed in 0.2.0; it is tracked in <a href="https://github.com/bawbel/gate/issues/158">bawbel/gate issue 158</a>.</li>
 <li>The approval prompt shows argument values.</li>
+<li>At a terminal, the first line typed after an approval has timed out is lost: the gate does not answer it.</li>
 <li>Do not use <code>--console</code> under an MCP client: it writes the console URL to stdout, the JSON-RPC channel.</li>
 </ul>
 
